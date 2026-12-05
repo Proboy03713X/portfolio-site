@@ -1,0 +1,2732 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEADANT SINGH // YEAR 2090 SPATIAL PORTFOLIO & QUANTUM CS LAB</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter, Space Grotesk, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        void: '#030408',
+                        quantumCyan: '#00F0FF',
+                        hyperViolet: '#8A2BE2',
+                        quantumEmerald: '#00FF9D',
+                        appleBlue: '#2997FF',
+                        crimsonGM: '#FF2A5F',
+                        goldTrophy: '#FFD60A',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --mouse-x: 50vw;
+            --mouse-y: 50vh;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #030408;
+            color: #f5f5f7;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            selection-background-color: #00F0FF;
+            selection-color: #030408;
+        }
+
+        /* Ambient Dynamic Cursor Spotlight */
+        .ambient-spotlight {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+            background: radial-gradient(
+                750px circle at var(--mouse-x) var(--mouse-y),
+                rgba(0, 240, 255, 0.08),
+                rgba(138, 43, 226, 0.04) 45%,
+                transparent 80%
+            );
+        }
+
+        /* Year 2090 VisionOS Spatial Glass Card */
+        .spatial-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.012) 100%);
+            backdrop-filter: blur(32px) saturate(190%);
+            -webkit-backdrop-filter: blur(32px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 55px -15px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .spatial-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                480px circle at var(--card-mouse-x, -500px) var(--card-mouse-y, -500px),
+                rgba(0, 240, 255, 0.12),
+                transparent 60%
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .spatial-card:hover::before {
+            opacity: 1;
+        }
+
+        .spatial-card:hover {
+            border-color: rgba(0, 240, 255, 0.32);
+            box-shadow: 0 30px 65px -15px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 240, 255, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+        }
+
+        /* Floating VisionOS Glass Dock */
+        .vision-dock {
+            background: rgba(10, 12, 20, 0.72);
+            backdrop-filter: blur(36px) saturate(210%);
+            -webkit-backdrop-filter: blur(36px) saturate(210%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+
+        .nav-tab {
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(138, 43, 226, 0.18));
+            color: #ffffff;
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            box-shadow: 0 4px 20px rgba(0, 240, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        /* Typography Gradients */
+        .text-gradient-2090 {
+            background: linear-gradient(95deg, #FFFFFF 0%, #00F0FF 48%, #8A2BE2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-gm {
+            background: linear-gradient(90deg, #FF2A5F 0%, #FF7A00 50%, #FFD60A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Holographic Conic Ring Around Portrait */
+        @keyframes quantumSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.04); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .quantum-halo {
+            background: conic-gradient(from 0deg, #00F0FF, #8A2BE2, #FF2A5F, #00FF9D, #00F0FF);
+            filter: blur(20px);
+            animation: quantumSpin 9s infinite linear;
+        }
+
+        /* Holographic Scanline on Portrait */
+        @keyframes scanlineMove {
+            0% { top: -10%; opacity: 0; }
+            50% { opacity: 0.45; }
+            100% { top: 110%; opacity: 0; }
+        }
+
+        .holo-scanline {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00F0FF, transparent);
+            box-shadow: 0 0 12px #00F0FF;
+            animation: scanlineMove 4.5s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        /* Tab Section Visibility: Supports both Spatial Stream Mode (All Visible) & Isolated Tab Mode */
+        .tab-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(16px) scale(0.99);
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            scroll-margin-top: 8.5rem;
+        }
+
+        .tab-section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        body.spatial-stream-mode .tab-section {
+            display: block !important;
+            opacity: 1 !important;
+            transform: none !important;
+            margin-bottom: 5.5rem;
+        }
+
+        /* Custom Range Sliders for 2090 Interactive Apps */
+        input[type="range"].quantum-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"].quantum-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #00F0FF;
+            box-shadow: 0 0 12px #00F0FF;
+            cursor: pointer;
+            border: 2px solid #ffffff;
+        }
+
+        /* Spatial Grid Pattern */
+        .bg-quantum-grid {
+            background-size: 52px 52px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Editable Mode Highlight */
+        .editable-active {
+            outline: 1.5px dashed rgba(0, 240, 255, 0.8);
+            background: rgba(0, 240, 255, 0.08);
+            border-radius: 0.5rem;
+            padding: 2px 6px;
+            cursor: text;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030408;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 240, 255, 0.25);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 240, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-quantumCyan selection:text-black spatial-stream-mode">
+
+    <!-- 3D Non-Euclidean Neural Manifold Canvas Background -->
+    <canvas id="manifoldCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-75"></canvas>
+
+    <!-- Dynamic Mouse Spotlight -->
+    <div class="ambient-spotlight"></div>
+
+    <!-- Subtle Quantum Coordinate Grid -->
+    <div class="fixed inset-0 bg-quantum-grid pointer-events-none z-0"></div>
+
+    <!-- ========================================== -->
+    <!-- TOP TELEMETRY HUD BAR + TOP TAB BAR (2090) -->
+    <!-- ========================================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 px-3 sm:px-8 py-2.5 flex flex-col gap-2 pointer-events-none">
+        <div class="flex items-center justify-between w-full">
+            <!-- Left System Node Status -->
+            <div class="flex items-center gap-3 pointer-events-auto vision-dock px-3.5 py-1.5 rounded-full">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-quantumEmerald opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-quantumEmerald"></span>
+                </span>
+                <span class="text-[11px] font-mono tracking-widest uppercase text-zinc-200">
+                    SYS.YEAR // <span class="text-quantumCyan font-bold">2090.12</span> • VEADANT.GM
+                </span>
+            </div>
+
+            <!-- Center Top VisionOS Spatial Tab Bar (Desktop & Tablet) -->
+            <div class="hidden xl:flex items-center gap-1 pointer-events-auto vision-dock p-1 rounded-full">
+                <button onclick="switchTab('profile')" data-tab-target="profile" class="nav-tab active px-3.5 py-1.5 rounded-full text-[11px] font-mono tracking-wider uppercase text-zinc-300 hover:text-white flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-id-card-clip text-quantumCyan"></i>
+                    <span>01 // Profile</span>
+                </button>
+                <button onclick="switchTab('research')" data-tab-target="research" class="nav-tab px-3.5 py-1.5 rounded-full text-[11px] font-mono tracking-wider uppercase text-zinc-300 hover:text-white flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-atom text-quantumCyan"></i>
+                    <span>02 // Research</span>
+                    <span class="px-1.5 py-0.2 rounded-full bg-quantumCyan/20 border border-quantumCyan/50 text-quantumCyan text-[9px] font-bold animate-pulse">4 PAPERS</span>
+                </button>
+                <button onclick="switchTab('projects')" data-tab-target="projects" class="nav-tab px-3.5 py-1.5 rounded-full text-[11px] font-mono tracking-wider uppercase text-zinc-300 hover:text-white flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-microchip text-hyperViolet"></i>
+                    <span>03 // Projects</span>
+                    <span class="px-1.5 py-0.2 rounded-full bg-hyperViolet/25 border border-hyperViolet/60 text-purple-300 text-[9px] font-bold animate-pulse">4 LIVE APPS</span>
+                </button>
+                <button onclick="switchTab('achievements')" data-tab-target="achievements" class="nav-tab px-3.5 py-1.5 rounded-full text-[11px] font-mono tracking-wider uppercase text-zinc-300 hover:text-white flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-trophy text-goldTrophy"></i>
+                    <span>04 // Achievements & Exp</span>
+                </button>
+                <button onclick="switchTab('message')" data-tab-target="message" class="nav-tab px-3.5 py-1.5 rounded-full text-[11px] font-mono tracking-wider uppercase text-zinc-300 hover:text-white flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-tower-broadcast text-quantumEmerald"></i>
+                    <span>05 // Transmit</span>
+                </button>
+            </div>
+
+            <!-- Right Controls: Stream Mode Toggle, Portrait Sync, Edit HUD -->
+            <div class="flex items-center gap-2 pointer-events-auto">
+                <button id="streamModeBtn" onclick="toggleStreamMode()" class="vision-dock px-3 py-1.5 rounded-full text-[11px] font-mono text-quantumEmerald border border-quantumEmerald/40 hover:bg-white/10 transition flex items-center gap-1.5" title="Toggle between Continuous Spatial Stream (All Tabs Visible) or Isolated Single Tab View">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span id="streamModeLabel">Stream Mode: ON (All Tabs)</span>
+                </button>
+                <button onclick="document.getElementById('photoUploadInput').click()" class="vision-dock px-3 py-1.5 rounded-full text-[11px] font-mono text-quantumCyan hover:bg-white/10 transition flex items-center gap-1.5" title="Select or update portrait image">
+                    <i class="fa-solid fa-camera-rotate"></i>
+                    <span class="hidden md:inline">Sync Portrait</span>
+                </button>
+                <button id="toggleEditBtn" onclick="toggleEditMode()" class="vision-dock px-3 py-1.5 rounded-full text-[11px] font-mono text-zinc-200 hover:text-white hover:border-quantumCyan/60 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-sliders text-hyperViolet"></i>
+                    <span id="editBtnLabel" class="hidden sm:inline">Edit HUD</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- FLOATING BOTTOM VISION-OS GLASS DOCK       -->
+    <!-- ========================================== -->
+    <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[96%] max-w-4xl">
+        <div class="vision-dock p-1.5 rounded-full flex items-center justify-between gap-1 overflow-x-auto">
+            <button onclick="switchTab('profile')" id="tabBtn-profile" data-tab-target="profile" class="nav-tab active flex-1 py-2.5 px-3 sm:px-4 rounded-full text-[11px] font-mono tracking-wider uppercase text-zinc-300 hover:text-white flex items-center justify-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-id-card-clip text-quantumCyan"></i>
+                <span>01 // Profile</span>
+            </button>
+            <button onclick="switchTab('research')" id="tabBtn-research" data-tab-target="research" class="nav-tab flex-1 py-2.5 px-3 sm:px-4 rounded-full text-[11px] font-mono tracking-wider uppercase text-zinc-300 hover:text-white flex items-center justify-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-atom text-quantumCyan"></i>
+                <span>02 // Research</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-quantumCyan/20 border border-quantumCyan/50 text-quantumCyan text-[9px] font-bold">4 PAPERS</span>
+            </button>
+            <button onclick="switchTab('projects')" id="tabBtn-projects" data-tab-target="projects" class="nav-tab flex-1 py-2.5 px-3 sm:px-4 rounded-full text-[11px] font-mono tracking-wider uppercase text-zinc-300 hover:text-white flex items-center justify-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-microchip text-hyperViolet"></i>
+                <span>03 // Projects</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-hyperViolet/25 border border-hyperViolet/50 text-purple-300 text-[9px] font-bold">4 LIVE APPS</span>
+            </button>
+            <button onclick="switchTab('achievements')" id="tabBtn-achievements" data-tab-target="achievements" class="nav-tab flex-1 py-2.5 px-3 sm:px-4 rounded-full text-[11px] font-mono tracking-wider uppercase text-zinc-300 hover:text-white flex items-center justify-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-trophy text-goldTrophy"></i>
+                <span>04 // Achievements & Exp</span>
+            </button>
+            <button onclick="switchTab('message')" id="tabBtn-message" data-tab-target="message" class="nav-tab flex-1 py-2.5 px-3 sm:px-4 rounded-full text-[11px] font-mono tracking-wider uppercase text-zinc-300 hover:text-white flex items-center justify-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-tower-broadcast text-quantumEmerald"></i>
+                <span>05 // Transmit</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Live Edit Banner -->
+    <div id="editBanner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-40 vision-dock border-quantumCyan/60 px-5 py-2.5 rounded-2xl text-xs font-mono text-zinc-200 flex items-center gap-3 shadow-2xl">
+        <i class="fa-solid fa-wand-magic-sparkles text-quantumCyan"></i>
+        <span><strong>2090 HUD EDIT MODE:</strong> Click any highlighted text to edit live. Click your portrait to swap photos.</span>
+        <button onclick="resetSavedData()" class="px-2.5 py-1 rounded-lg bg-crimsonGM/20 text-crimsonGM border border-crimsonGM/40 hover:bg-crimsonGM/30">Reset</button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MAIN SPATIAL VIEWPORT                      -->
+    <!-- ========================================== -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-20 sm:pt-24 pb-28">
+
+        <!-- ===================================================== -->
+        <!-- TAB 01: PROFILE (VEADANT SINGH - MOST IMPORTANT)      -->
+        <!-- ===================================================== -->
+        <section id="tab-profile" class="tab-section active space-y-6">
+
+            <!-- Top Hero Matrix: Portrait + Executive Bio -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+                <!-- Left 4 Cols: Tokyo Twilight Holographic Portrait Card -->
+                <div class="lg:col-span-4 spatial-card rounded-3xl p-6 sm:p-7 flex flex-col items-center justify-between text-center group">
+                    <div class="w-full flex items-center justify-between text-[11px] font-mono text-zinc-400 mb-2">
+                        <span>BIOMETRIC // ID-2090-VS</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-crimsonGM/20 text-crimsonGM border border-crimsonGM/40 font-bold">CF // GRANDMASTER</span>
+                    </div>
+
+                    <!-- Holographic Portrait Frame -->
+                    <div class="relative my-3">
+                        <div class="quantum-halo absolute -inset-3 rounded-3xl opacity-80"></div>
+                        <div class="relative w-52 h-60 sm:w-56 sm:h-64 rounded-2xl p-1 bg-gradient-to-b from-quantumCyan/60 via-hyperViolet/40 to-white/10 shadow-2xl overflow-hidden">
+                            <div class="holo-scanline z-20"></div>
+                            <img id="profilePhotoImg"
+                                 src="Tokyo Twilight Portrait with Tower Lights.webp"
+                                 onerror="handlePortraitFallback(this)"
+                                 alt="Veadant Singh - Tokyo Twilight Portrait"
+                                 class="w-full h-full object-cover object-center rounded-xl transition duration-700 group-hover:scale-105">
+
+                            <!-- Corner HUD Brackets -->
+                            <div class="absolute top-2.5 left-2.5 w-3 h-3 border-t-2 border-l-2 border-quantumCyan pointer-events-none"></div>
+                            <div class="absolute top-2.5 right-2.5 w-3 h-3 border-t-2 border-r-2 border-quantumCyan pointer-events-none"></div>
+                            <div class="absolute bottom-2.5 left-2.5 w-3 h-3 border-b-2 border-l-2 border-quantumCyan pointer-events-none"></div>
+                            <div class="absolute bottom-2.5 right-2.5 w-3 h-3 border-b-2 border-r-2 border-quantumCyan pointer-events-none"></div>
+
+                            <!-- Instant Local File Upload Overlay -->
+                            <label for="photoUploadInput" class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center cursor-pointer rounded-xl text-white p-4 z-30">
+                                <i class="fa-solid fa-camera-rotate text-2xl text-quantumCyan mb-2"></i>
+                                <span class="text-xs font-mono font-bold uppercase tracking-wider">Sync Portrait File</span>
+                                <span class="text-[10px] text-zinc-300 mt-1">Click to select your Tokyo Twilight photo</span>
+                            </label>
+                            <input type="file" id="photoUploadInput" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                        </div>
+                    </div>
+
+                    <!-- Identity Designation -->
+                    <div class="w-full mt-2">
+                        <h2 id="profileName" data-editable="true" class="text-2xl sm:text-3xl font-display font-extrabold tracking-tight text-white">VEADANT SINGH</h2>
+                        <p id="profileHandle" data-editable="true" class="text-xs font-mono text-quantumCyan mt-1">
+                            CS PRODIGY // CF GRANDMASTER (2584) // IOITC '25 & IPhO OCSC '26
+                        </p>
+                        <div class="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-zinc-300">
+                            <i class="fa-solid fa-location-dot text-crimsonGM"></i>
+                            <span>TOKYO / CMI CHENNAI / HBCSE MUMBAI</span>
+                        </div>
+                    </div>
+
+                    <!-- Crown Jewels Mini Bar -->
+                    <div class="w-full grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-white/10 text-center">
+                        <div class="p-2 rounded-xl bg-crimsonGM/10 border border-crimsonGM/30">
+                            <div class="text-xs font-mono font-bold text-crimsonGM">GM</div>
+                            <div class="text-[10px] text-zinc-400">Codeforces</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-quantumCyan/10 border border-quantumCyan/30">
+                            <div class="text-xs font-mono font-bold text-quantumCyan">1600</div>
+                            <div class="text-[10px] text-zinc-400">SAT Perfect</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-quantumEmerald/10 border border-quantumEmerald/30">
+                            <div class="text-xs font-mono font-bold text-quantumEmerald">9.0</div>
+                            <div class="text-[10px] text-zinc-400">TMUA Max</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 8 Cols: Year 2090 Bio & Algorithmic Grandmaster Manifesto -->
+                <div class="lg:col-span-8 spatial-card rounded-3xl p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -top-24 -right-24 w-80 h-80 bg-quantumCyan/15 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-hyperViolet/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div>
+                        <!-- Top Telemetry Tag -->
+                        <div class="flex flex-wrap items-center gap-2 mb-5">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-quantumCyan/10 border border-quantumCyan/30 text-xs font-mono text-quantumCyan">
+                                <i class="fa-solid fa-terminal"></i>
+                                <span>CLASSIFIED DOSSIER // 2090 EDITION</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-crimsonGM/15 border border-crimsonGM/40 text-xs font-mono text-crimsonGM font-semibold">
+                                <i class="fa-solid fa-chess-king"></i>
+                                <span>CODEFORCES GRANDMASTER</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#01A982]/20 border border-[#01A982]/50 text-xs font-mono text-[#00FF9D] font-semibold">
+                                <i class="fa-solid fa-network-wired"></i>
+                                <span>AI/ML TEAM LEAD @ HPE</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-goldTrophy/15 border border-goldTrophy/40 text-xs font-mono text-goldTrophy font-semibold">
+                                <i class="fa-solid fa-medal"></i>
+                                <span>IOITC '25 (CMI) & IPhO OCSC '26 (HBCSE)</span>
+                            </span>
+                        </div>
+
+                        <!-- Main Headline -->
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-[1.08] mb-6">
+                            <span id="heroTitle1" data-editable="true" class="text-white">Architecting beyond</span><br>
+                            <span id="heroTitle2" data-editable="true" class="text-gradient-2090">computational limits.</span>
+                        </h1>
+
+                        <!-- Fascinating Custom Bio -->
+                        <p id="heroBio" data-editable="true" class="text-zinc-300 text-sm sm:text-base lg:text-lg leading-relaxed font-normal mb-6">
+                            I am <strong class="text-white">Veadant Singh</strong>—a high school computer science & theoretical mathematics prodigy, <strong class="text-crimsonGM">Codeforces Grandmaster (2584 GM)</strong>, <strong class="text-goldTrophy">National Olympiad Selection Camp Laureate (IOITC 2025 at CMI Chennai & IPhO OCSC 2026 at HBCSE Mumbai)</strong>, <strong class="text-[#00FF9D]">AI/ML Team Lead at Hewlett Packard Enterprise (HPE)</strong>, and <strong class="text-quantumCyan">Full Stack Systems Architect at Unified Mentor</strong>. Decorated across global industry arenas including <strong class="text-quantumCyan">Google Code Jam</strong> and the <strong class="text-hyperViolet">Meta Hacker Cup</strong>, I engineer sub-linear zero-knowledge cryptography, hyperbolic neural compilers, and exascale distributed infrastructure.
+                        </p>
+
+                        <!-- Instant Crown Badges Pill Row -->
+                        <div class="flex flex-wrap gap-2">
+                            <span onclick="switchTab('achievements')" class="cursor-pointer px-3 py-1.5 rounded-xl bg-[#01A982]/15 border border-[#01A982]/40 hover:border-[#01A982] text-xs font-mono text-white flex items-center gap-2 transition">
+                                <span class="w-3.5 h-1.5 border-2 border-[#01A982] inline-block"></span> HPE Lead (02 Feb 2026 – 04 Jul 2026)
+                            </span>
+                            <span onclick="switchTab('achievements')" class="cursor-pointer px-3 py-1.5 rounded-xl bg-white/[0.06] border border-white/15 hover:border-quantumCyan text-xs font-mono text-white flex items-center gap-2 transition">
+                                <i class="fa-solid fa-cube text-quantumCyan"></i> UM Mentor Dev (02 Aug 2024 – 03 Feb 2025)
+                            </span>
+                            <span onclick="switchTab('achievements')" class="cursor-pointer px-3 py-1.5 rounded-xl bg-goldTrophy/15 border border-goldTrophy/40 hover:border-goldTrophy text-xs font-mono text-goldTrophy flex items-center gap-2 transition">
+                                <i class="fa-solid fa-terminal"></i> IOITC 2025 @ CMI Chennai (June 2025)
+                            </span>
+                            <span onclick="switchTab('achievements')" class="cursor-pointer px-3 py-1.5 rounded-xl bg-hyperViolet/20 border border-hyperViolet/50 hover:border-hyperViolet text-xs font-mono text-purple-300 flex items-center gap-2 transition">
+                                <i class="fa-solid fa-atom"></i> IPhO OCSC 2026 @ HBCSE Mumbai (July 2026)
+                            </span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-mono text-zinc-200 flex items-center gap-2">
+                                <i class="fa-solid fa-check-double text-quantumEmerald"></i> SAT 1600 • ACT 36 • TMUA 9.0
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Action & Theorem Quote Bar -->
+                    <div class="mt-8 pt-6 border-t border-white/10 flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-quantumCyan/15 border border-quantumCyan/40 flex items-center justify-center text-quantumCyan shrink-0 font-mono font-bold">
+                                ∀x
+                            </div>
+                            <p id="heroQuote" data-editable="true" class="text-xs sm:text-sm text-zinc-300 font-mono">
+                                "Where brute force hits exponential walls, elegance finds an O(log n) geodesic."
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5 w-full xl:w-auto shrink-0">
+                            <button onclick="switchTab('research')" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-quantumCyan text-black font-mono font-extrabold text-xs hover:opacity-90 transition flex items-center justify-center gap-2 shadow-lg shadow-quantumCyan/25">
+                                <i class="fa-solid fa-atom"></i>
+                                <span>EXPLORE 4 CS RESEARCH PAPERS</span>
+                            </button>
+                            <button onclick="switchTab('projects')" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-gradient-to-r from-hyperViolet to-appleBlue text-white font-mono font-extrabold text-xs hover:opacity-90 transition flex items-center justify-center gap-2 shadow-lg shadow-hyperViolet/25">
+                                <i class="fa-solid fa-microchip"></i>
+                                <span>LAUNCH 4 INTERACTIVE MATH & CS APPS</span>
+                            </button>
+                            <button onclick="switchTab('achievements')" class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-mono text-xs border border-white/15 transition">
+                                Experience & Scores
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- BENTO TELEMETRY GRID (CF GM, STACK, STATS) -->
+            <!-- ========================================== -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+                <!-- Bento 1: Codeforces Grandmaster Live Rating Trajectory (7 cols) -->
+                <div class="md:col-span-7 spatial-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-crimsonGM animate-pulse"></span>
+                                <span class="text-xs font-mono uppercase tracking-widest text-crimsonGM font-bold">CODEFORCES TELEMETRY // GRANDMASTER</span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-display font-bold text-white mt-0.5">Algorithmic Rating Trajectory & Complexity Mastery</h3>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl font-mono font-extrabold text-gradient-gm">2584 GM</div>
+                            <div class="text-[10px] font-mono text-zinc-400">TOP 0.08% GLOBAL PERCENTILE</div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive SVG Rating Curve -->
+                    <div class="relative h-44 w-full bg-black/40 rounded-2xl border border-white/10 p-4 overflow-hidden flex flex-col justify-end">
+                        <!-- Rating Tier Horizontal Guidelines -->
+                        <div class="absolute inset-x-0 top-4 border-b border-dashed border-crimsonGM/40 flex justify-between px-3 text-[10px] font-mono text-crimsonGM">
+                            <span>GRANDMASTER (2400+)</span>
+                            <span>PEAK: 2584</span>
+                        </div>
+                        <div class="absolute inset-x-0 top-16 border-b border-dashed border-amber-400/30 flex justify-between px-3 text-[10px] font-mono text-amber-300/70">
+                            <span>INTERNATIONAL MASTER (2300)</span>
+                        </div>
+                        <div class="absolute inset-x-0 top-28 border-b border-dashed border-hyperViolet/30 flex justify-between px-3 text-[10px] font-mono text-purple-300/70">
+                            <span>CANDIDATE MASTER (1900)</span>
+                        </div>
+
+                        <svg viewBox="0 0 600 140" class="w-full h-full overflow-visible relative z-10">
+                            <defs>
+                                <linearGradient id="gmLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#00F0FF" />
+                                    <stop offset="50%" stop-color="#8A2BE2" />
+                                    <stop offset="100%" stop-color="#FF2A5F" />
+                                </linearGradient>
+                                <linearGradient id="gmAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="rgba(255, 42, 95, 0.35)" />
+                                    <stop offset="100%" stop-color="rgba(255, 42, 95, 0.0)" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Area under curve -->
+                            <path d="M 10 130 L 70 112 L 130 98 L 190 104 L 250 76 L 310 62 L 370 48 L 430 52 L 490 28 L 550 18 L 590 12 L 590 140 L 10 140 Z" fill="url(#gmAreaGrad)" />
+                            <!-- Trajectory Line -->
+                            <path d="M 10 130 L 70 112 L 130 98 L 190 104 L 250 76 L 310 62 L 370 48 L 430 52 L 490 28 L 550 18 L 590 12" fill="none" stroke="url(#gmLineGrad)" stroke-width="3.5" stroke-linecap="round" />
+                            <!-- Nodes -->
+                            <circle cx="250" cy="76" r="4" fill="#00F0FF" />
+                            <circle cx="370" cy="48" r="4" fill="#FFD60A" />
+                            <circle cx="490" cy="28" r="5" fill="#FF2A5F" />
+                            <circle cx="590" cy="12" r="6" fill="#FF2A5F" stroke="#ffffff" stroke-width="2" />
+                        </svg>
+                    </div>
+
+                    <!-- Algorithmic Sub-Domains -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+                        <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+                            <div class="text-[10px] font-mono text-zinc-400">GRAPH TOPOLOGY</div>
+                            <div class="text-sm font-mono font-bold text-quantumCyan mt-0.5">Max-Flow / HLD</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+                            <div class="text-[10px] font-mono text-zinc-400">DYNAMIC PROG.</div>
+                            <div class="text-sm font-mono font-bold text-crimsonGM mt-0.5">Convex Hull / Alien's</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+                            <div class="text-[10px] font-mono text-zinc-400">ALGEBRA & FFT</div>
+                            <div class="text-sm font-mono font-bold text-quantumEmerald mt-0.5">NTT / Berlekamp</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+                            <div class="text-[10px] font-mono text-zinc-400">STRING AUTOMATA</div>
+                            <div class="text-sm font-mono font-bold text-goldTrophy mt-0.5">Suffix Automaton</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bento 2: 2090 Hardware & Formal Verification Stack (5 cols) -->
+                <div class="md:col-span-5 spatial-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-mono uppercase tracking-widest text-quantumCyan">NEURAL & SYSTEMS STACK // 2090</span>
+                        <i class="fa-solid fa-terminal text-quantumCyan"></i>
+                    </div>
+
+                    <div class="space-y-4 my-auto">
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-zinc-200">C++23 / AVX-512 SIMD / Competitive Algorithms</span>
+                                <span class="text-crimsonGM font-bold">99.4%</span>
+                            </div>
+                            <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-crimsonGM to-goldTrophy rounded-full" style="width: 99.4%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-zinc-200">Zero-Knowledge Cryptography & Algebraic Lattices</span>
+                                <span class="text-quantumCyan font-bold">97.0%</span>
+                            </div>
+                            <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-quantumCyan to-appleBlue rounded-full" style="width: 97%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-zinc-200">Rust / WebGPU Compute Shaders / CUDA Kernels</span>
+                                <span class="text-hyperViolet font-bold">96.2%</span>
+                            </div>
+                            <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-hyperViolet to-quantumCyan rounded-full" style="width: 96.2%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-zinc-200">Formal Theorem Verification (Lean 4 / Coq / Homology)</span>
+                                <span class="text-quantumEmerald font-bold">94.8%</span>
+                            </div>
+                            <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-quantumEmerald to-quantumCyan rounded-full" style="width: 94.8%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-white/10">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono text-quantumCyan">C++23 SIMD</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono text-zinc-300">Rust</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono text-zinc-300">Lean 4</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono text-zinc-300">Coq</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono text-zinc-300">CUDA / WebGPU</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono text-zinc-300">zk-SNARKs</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 02: RESEARCH LAB (4 HYPER-COMPLEX CS MONOGRAPHS)  -->
+        <!-- ===================================================== -->
+        <section id="tab-research" class="tab-section space-y-8">
+            <div class="spatial-card rounded-3xl p-6 sm:p-10 border-t-2 border-t-quantumCyan relative overflow-hidden">
+                <div class="absolute -top-28 -right-28 w-96 h-96 bg-quantumCyan/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-8 border-b border-white/10">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-quantumCyan/15 border border-quantumCyan/40 text-xs font-mono text-quantumCyan mb-3">
+                            <i class="fa-solid fa-atom animate-spin"></i>
+                            <span>02 // QUANTUM & THEORETICAL COMPUTER SCIENCE RESEARCH LAB • YEAR 2090</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-white">
+                            Foundational <span class="text-gradient-2090">CS & Mathematical Monographs</span>
+                        </h2>
+                        <p class="text-xs sm:text-base text-zinc-300 mt-2 max-w-3xl">
+                            Sole-author theoretical investigations by <strong class="text-white">Veadant Singh</strong> spanning non-Abelian post-quantum zero-knowledge lattices, Ricci-flow Riemannian neural compilers, cellular sheaf cohomology in asynchronous Byzantine networks, and homotopy type-theoretic kernel synthesis.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 shrink-0">
+                        <div class="p-3 rounded-2xl bg-white/[0.04] border border-white/10 text-center">
+                            <div class="text-xl font-display font-extrabold text-quantumCyan">04</div>
+                            <div class="text-[10px] font-mono text-zinc-400">MONOGRAPHS</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/[0.04] border border-white/10 text-center">
+                            <div class="text-xl font-display font-extrabold text-quantumEmerald">O(log²n)</div>
+                            <div class="text-[10px] font-mono text-zinc-400">ZK VERIFIER</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/[0.04] border border-white/10 text-center">
+                            <div class="text-xl font-display font-extrabold text-hyperViolet">Lean 4</div>
+                            <div class="text-[10px] font-mono text-zinc-400">MECHANIZED</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Research Papers Grid with Live Canvas Mathematical Visualizers -->
+                <div id="researchContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-7"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 03: PROJECTS FOUNDRY (4 LIVE INTERACTIVE APPS)    -->
+        <!-- ===================================================== -->
+        <section id="tab-projects" class="tab-section space-y-8">
+            <div class="spatial-card rounded-3xl p-6 sm:p-10 border-t-2 border-t-hyperViolet relative overflow-hidden">
+                <div class="absolute -top-28 -left-28 w-96 h-96 bg-hyperViolet/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-8 border-b border-white/10">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-hyperViolet/20 border border-hyperViolet/50 text-xs font-mono text-purple-300 mb-3">
+                            <i class="fa-solid fa-microchip"></i>
+                            <span>03 // INTERACTIVE MATHEMATICAL & SYSTEMS ENGINEERING FOUNDRY • 60 FPS LIVE KERNELS</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-white">
+                            Autonomous <span class="text-gradient-2090">Math & CS Flagship Applications</span>
+                        </h2>
+                        <p class="text-xs sm:text-base text-zinc-300 mt-2 max-w-3xl">
+                            Manipulate live differential equations, post-quantum Number Theoretic Transform (NTT) butterfly lattices, hyperbolic Poincaré disk geodesics, and persistent homology Vietoris-Rips filtration directly inside the cards below.
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-quantumEmerald/10 border border-quantumEmerald/30 text-xs font-mono text-quantumEmerald shrink-0">
+                        <span class="w-2.5 h-2.5 rounded-full bg-quantumEmerald animate-ping"></span>
+                        <span>4 INTERACTIVE 60-FPS SIMULATIONS ONLINE</span>
+                    </div>
+                </div>
+
+                <!-- 4 Interactive Math & CS Applications Grid -->
+                <div id="projectsContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-7"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 04: ACHIEVEMENTS, EXPERIENCE & TEST SCORES        -->
+        <!-- ===================================================== -->
+        <section id="tab-achievements" class="tab-section space-y-12">
+
+            <!-- ===================================================== -->
+            <!-- SECTION A: EXECUTIVE INDUSTRY EXPERIENCE & TENURE     -->
+            <!-- ===================================================== -->
+            <div class="space-y-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-quantumCyan/15 border border-quantumCyan/40 text-xs font-mono text-quantumCyan mb-3">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <span>EXECUTIVE INDUSTRY TENURE & DISTRIBUTED R&D LEADERSHIP // 2090</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-white">
+                            Industry <span class="text-gradient-2090">Experience & Flagship Systems</span>
+                        </h2>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-mono text-zinc-300 bg-white/[0.04] border border-white/10 px-4 py-2.5 rounded-2xl">
+                        <span class="w-2 h-2 rounded-full bg-quantumEmerald animate-ping"></span>
+                        <span>12 MONTHS CUMULATIVE PRODUCTION R&D TENURE</span>
+                    </div>
+                </div>
+
+                <!-- Experience Timeline Cards Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+
+                    <!-- ================================================= -->
+                    <!-- EXPERIENCE 1: HEWLETT PACKARD ENTERPRISE (HPE)    -->
+                    <!-- ================================================= -->
+                    <div class="spatial-card rounded-3xl p-6 sm:p-8 border-t-2 border-t-[#01A982] flex flex-col justify-between relative group">
+                        <div class="absolute -top-24 -right-24 w-72 h-72 bg-[#01A982]/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div>
+                            <!-- Top Company Header with Official Logo -->
+                            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-white/10">
+                                <div class="flex items-center gap-4">
+                                    <!-- HPE Official Brand Container (Uses uploaded hpe-logo.svg + exact vector fallback) -->
+                                    <div class="w-20 h-14 rounded-2xl bg-white/[0.06] border border-[#01A982]/50 flex items-center justify-center p-2.5 shadow-lg shadow-[#01A982]/10 relative overflow-hidden shrink-0">
+                                        <img src="hpe-logo.svg"
+                                             alt="Hewlett Packard Enterprise Logo"
+                                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                             class="w-full h-full object-contain">
+                                        <!-- High-Precision Inline Vector Fallback of HPE Emerald Frame + Wordmark -->
+                                        <svg class="hidden w-full h-full" viewBox="0 0 120 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <rect x="10" y="8" width="100" height="24" stroke="#01A982" stroke-width="7" fill="none"/>
+                                            <text x="60" y="49" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="11" text-anchor="middle" letter-spacing="1.5">HPE</text>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="px-2.5 py-0.5 rounded-full bg-[#01A982]/25 border border-[#01A982]/60 text-[#00FF9D] text-[10px] font-mono font-bold uppercase tracking-wider">
+                                                02 FEB 2026 – 04 JUL 2026 // 6 MONTHS TENURE
+                                            </span>
+                                        </div>
+                                        <h3 class="text-xl sm:text-2xl font-display font-extrabold text-white mt-1">
+                                            Hewlett Packard Enterprise
+                                        </h3>
+                                        <p class="text-xs sm:text-sm font-mono text-[#00FF9D] font-semibold">
+                                            AI / ML Team Lead <span class="text-zinc-400 font-normal">• Principal Neural Infrastructure Taskforce</span>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- HPE Emerald Signature Emblem Pill -->
+                                <div class="hidden sm:flex flex-col items-end">
+                                    <div class="w-10 h-3.5 border-[3px] border-[#01A982] mb-1"></div>
+                                    <span class="text-[10px] font-mono text-zinc-400">FEB – JUL 2026</span>
+                                </div>
+                            </div>
+
+                            <!-- Executive Role Description -->
+                            <div class="mb-6">
+                                <div class="text-[11px] font-mono uppercase tracking-widest text-zinc-400 mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-user-astronaut text-[#00FF9D]"></i>
+                                    <span>EXECUTIVE LEADERSHIP MANDATE</span>
+                                </div>
+                                <p id="hpeRoleDesc" data-editable="true" class="text-xs sm:text-sm text-zinc-200 leading-relaxed">
+                                    Spearheaded a visionary cross-functional AI systems engineering squad architecting exascale foundation model training pipelines, hardware-aware neural kernel compilation, and autonomous self-healing inference clusters across distributed enterprise GPU/NPU fabrics. Directed mathematical optimization of all-reduce collective communication topologies and sub-byte quantization manifolds.
+                                </p>
+                            </div>
+
+                            <!-- 2 Flagship Projects Built at HPE -->
+                            <div class="space-y-4">
+                                <div class="text-[11px] font-mono uppercase tracking-widest text-[#00FF9D] flex items-center gap-2">
+                                    <i class="fa-solid fa-microchip"></i>
+                                    <span>FLAGSHIP SYSTEMS ARCHITECTED AT HPE (2)</span>
+                                </div>
+
+                                <!-- HPE Project 1: AETHER-TENSOR -->
+                                <div class="p-4 rounded-2xl bg-black/50 border border-[#01A982]/30 hover:border-[#00FF9D] transition">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                        <span class="text-xs sm:text-sm font-display font-extrabold text-white flex items-center gap-2">
+                                            <span class="w-2 h-2 rounded-full bg-[#00FF9D]"></span>
+                                            01. AETHER-TENSOR // Zero-Copy Distributed MoE Training Fabric
+                                        </span>
+                                        <span class="px-2 py-0.5 rounded bg-[#01A982]/20 text-[#00FF9D] text-[10px] font-mono font-bold">
+                                            -73.4% SYNC LATENCY
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-zinc-300 leading-relaxed mb-2.5">
+                                        Engineered an all-reduce RDMA ring-topology scheduling engine over RoCEv2 interconnects for <strong class="text-white">1.2-Trillion-parameter Sparse Mixture-of-Experts (MoE)</strong> transformers, eliminating cross-node straggler bottlenecks via non-blocking speculative tensor pipelining and dynamic expert routing.
+                                    </p>
+                                    <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-zinc-400">
+                                        <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[#00FF9D]">CUDA / NCCL Kernels</span>
+                                        <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">RDMA RoCEv2</span>
+                                        <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">1.2T Sparse MoE</span>
+                                        <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">C++23 / PyTorch C++</span>
+                                    </div>
+                                </div>
+
+                                <!-- HPE Project 2: NEURO-KERNEL -->
+                                <div class="p-4 rounded-2xl bg-black/50 border border-[#01A982]/30 hover:border-[#00FF9D] transition">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                        <span class="text-xs sm:text-sm font-display font-extrabold text-white flex items-center gap-2">
+                                            <span class="w-2 h-2 rounded-full bg-quantumCyan"></span>
+                                            02. NEURO-KERNEL // Sub-Millisecond Self-Healing Edge Inference Engine
+                                        </span>
+                                        <span class="px-2 py-0.5 rounded bg-quantumCyan/20 text-quantumCyan text-[10px] font-mono font-bold">
+                                            4,096 BLADES • 0.31ms P99
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-zinc-300 leading-relaxed mb-2.5">
+                                        Designed a hardware-aware MLIR quantization compiler utilizing <strong class="text-white">INT4/FP8 mixed-precision Grassmannian manifold pruning</strong> and reinforcement-driven thermal load balancing across 4,096 heterogeneous enterprise compute blades with zero accuracy degradation.
+                                    </p>
+                                    <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-zinc-400">
+                                        <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-quantumCyan">LLVM / MLIR Compiler</span>
+                                        <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">INT4/FP8 Grassmannian</span>
+                                        <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">Autonomous Failover</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Telemetry Footer -->
+                        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+                            <span class="text-zinc-400">CLUSTER THROUGHPUT GAIN</span>
+                            <span class="text-[#00FF9D] font-bold">4.18x TFLOPS/WATT EFFICIENCY</span>
+                        </div>
+                    </div>
+
+                    <!-- ================================================= -->
+                    <!-- EXPERIENCE 2: UNIFIED MENTOR (UM MENTOR)          -->
+                    <!-- ================================================= -->
+                    <div class="spatial-card rounded-3xl p-6 sm:p-8 border-t-2 border-t-quantumCyan flex flex-col justify-between relative group">
+                        <div class="absolute -top-24 -left-24 w-72 h-72 bg-quantumCyan/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div>
+                            <!-- Top Company Header with Official Logo -->
+                            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-white/10">
+                                <div class="flex items-center gap-4">
+                                    <!-- Unified Mentor Official Brand Container (Uses uploaded unified-mentor.webp + exact vector fallback) -->
+                                    <div class="w-16 h-14 rounded-2xl bg-white/[0.08] border border-quantumCyan/50 flex items-center justify-center p-2 shadow-lg shadow-quantumCyan/10 relative overflow-hidden shrink-0">
+                                        <img src="unified-mentor.webp"
+                                             alt="Unified Mentor Logo"
+                                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                             class="w-full h-full object-contain rounded-lg">
+                                        <!-- High-Precision Inline Vector Fallback of Unified Mentor Black Hexagon & White Geometric Monogram -->
+                                        <svg class="hidden w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <polygon points="50,4 93,27 93,73 50,96 7,73 7,27" fill="#111215" stroke="#00F0FF" stroke-width="3"/>
+                                            <path d="M28 32 V68 L42 60 V36 M48 30 V56 L62 46 V72 M72 28 V66 L50 80" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="px-2.5 py-0.5 rounded-full bg-quantumCyan/20 border border-quantumCyan/50 text-quantumCyan text-[10px] font-mono font-bold uppercase tracking-wider">
+                                                02 AUG 2024 – 03 FEB 2025 // 6 MONTHS TENURE
+                                            </span>
+                                        </div>
+                                        <h3 class="text-xl sm:text-2xl font-display font-extrabold text-white mt-1">
+                                            Unified Mentor (UM Mentor)
+                                        </h3>
+                                        <p class="text-xs sm:text-sm font-mono text-quantumCyan font-semibold">
+                                            Full Stack Developer <span class="text-zinc-400 font-normal">• Lead Real-Time Distributed Architect</span>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="hidden sm:flex flex-col items-end">
+                                    <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[10px] font-mono text-quantumCyan">AUG 2024 – FEB 2025</span>
+                                </div>
+                            </div>
+
+                            <!-- Executive Role Description -->
+                            <div class="mb-6">
+                                <div class="text-[11px] font-mono uppercase tracking-widest text-zinc-400 mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-layer-group text-quantumCyan"></i>
+                                    <span>FULL-STACK SYSTEMS ARCHITECTURE ROLE</span>
+                                </div>
+                                <p id="umRoleDesc" data-editable="true" class="text-xs sm:text-sm text-zinc-200 leading-relaxed">
+                                    Architected ultra-low-latency full-stack distributed applications, Rust-to-WebAssembly client compute runtimes, algebraically conflict-free replicated state engines, and multi-region edge-cached GraphQL microservices handling massive high-concurrency real-time telemetry streams with deterministic sub-10ms synchronization.
+                                </p>
+                            </div>
+
+                            <!-- 2 Flagship Projects Built at Unified Mentor -->
+                            <div class="space-y-4">
+                                <div class="text-[11px] font-mono uppercase tracking-widest text-quantumCyan flex items-center gap-2">
+                                    <i class="fa-solid fa-code-branch"></i>
+                                    <span>FLAGSHIP SYSTEMS ARCHITECTED AT UNIFIED MENTOR (2)</span>
+                                </div>
+
+                                <!-- UM Project 1: SYNAPSE-CRDT -->
+                                <div class="p-4 rounded-2xl bg-black/50 border border-quantumCyan/30 hover:border-quantumCyan transition">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                        <span class="text-xs sm:text-sm font-display font-extrabold text-white flex items-center gap-2">
+                                            <span class="w-2 h-2 rounded-full bg-quantumCyan"></span>
+                                            01. SYNAPSE-CRDT // Sub-10ms Conflict-Free Collaborative Runtime
+                                        </span>
+                                        <span class="px-2 py-0.5 rounded bg-quantumCyan/20 text-quantumCyan text-[10px] font-mono font-bold">
+                                            50,000+ MUTATIONS/SEC
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-zinc-300 leading-relaxed mb-2.5">
+                                        Built a <strong class="text-white">Rust/WebAssembly state-based delta-CRDT</strong> synchronization engine over multiplexed WebTransport/QUIC streams, supporting 50,000+ concurrent state mutations per second with join-semilattice causal consistency and zero-latency optimistic UI rollback.
+                                    </p>
+                                    <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-zinc-400">
+                                        <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-quantumCyan">Rust / WebAssembly</span>
+                                        <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">Delta-State CRDTs</span>
+                                        <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">WebTransport / QUIC</span>
+                                        <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">Next.js / TypeScript</span>
+                                    </div>
+                                </div>
+
+                                <!-- UM Project 2: NEXUS-GRAPH -->
+                                <div class="p-4 rounded-2xl bg-black/50 border border-hyperViolet/30 hover:border-hyperViolet transition">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                        <span class="text-xs sm:text-sm font-display font-extrabold text-white flex items-center gap-2">
+                                            <span class="w-2 h-2 rounded-full bg-hyperViolet"></span>
+                                            02. NEXUS-GRAPH // Autonomous GraphQL Federation & Predictive Edge Mesh
+                                        </span>
+                                        <span class="px-2 py-0.5 rounded bg-hyperViolet/20 text-purple-300 text-[10px] font-mono font-bold">
+                                            38 GLOBAL EDGE PoPs
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-zinc-300 leading-relaxed mb-2.5">
+                                        Engineered an <strong class="text-white">eBPF-instrumented full-stack reactive data plane</strong> utilizing continuous-time Markov-chain query prefetching, SIMD bloom-filter cache invalidation, and zero-knowledge session attestation across 38 global edge Points-of-Presence.
+                                    </p>
+                                    <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-zinc-400">
+                                        <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-purple-300">GraphQL Federation</span>
+                                        <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">eBPF Telemetry</span>
+                                        <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">Markov Prefetching</span>
+                                        <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">Redis / Go / React</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Telemetry Footer -->
+                        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+                            <span class="text-zinc-400">GLOBAL EDGE SLA AVAILABILITY</span>
+                            <span class="text-quantumCyan font-bold">99.999% UPTIME • 4.2ms P99</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ===================================================== -->
+            <!-- SECTION B: SCIENTIFIC & INFORMATICS OLYMPIADS         -->
+            <!-- ===================================================== -->
+            <div class="space-y-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-goldTrophy/15 border border-goldTrophy/40 text-xs font-mono text-goldTrophy mb-3">
+                            <i class="fa-solid fa-medal"></i>
+                            <span>NATIONAL & INTERNATIONAL SCIENTIFIC OLYMPIAD SELECTION CAMPS // INDIA</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-white">
+                            Olympiad <span class="text-gradient-gm">Training & Selection Camps</span>
+                        </h2>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-mono text-goldTrophy bg-goldTrophy/10 border border-goldTrophy/30 px-4 py-2.5 rounded-2xl">
+                        <i class="fa-solid fa-award"></i>
+                        <span>IOITC 2025 (CMI CHENNAI) • IPhO OCSC 2026 (HBCSE MUMBAI)</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+
+                    <!-- OLYMPIAD 1: IOITC 2025 @ CHENNAI MATHEMATICAL INSTITUTE (JUNE 2025) -->
+                    <div class="spatial-card rounded-3xl p-6 sm:p-8 border-t-2 border-t-goldTrophy flex flex-col justify-between relative group">
+                        <div class="absolute -top-24 -right-24 w-72 h-72 bg-goldTrophy/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-5 border-b border-white/10">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-14 h-14 rounded-2xl bg-goldTrophy/15 border border-goldTrophy/50 flex flex-col items-center justify-center text-goldTrophy shrink-0 shadow-lg shadow-goldTrophy/10">
+                                        <i class="fa-solid fa-laptop-code text-xl"></i>
+                                        <span class="text-[8px] font-mono font-bold mt-0.5">IOITC</span>
+                                    </div>
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="px-2.5 py-0.5 rounded-full bg-goldTrophy/20 border border-goldTrophy/50 text-goldTrophy text-[10px] font-mono font-bold uppercase">
+                                                JUNE 2025 // ATTENDED NATIONAL CAMP
+                                            </span>
+                                            <span class="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-[10px] font-mono">
+                                                INFORMATICS OLYMPIAD
+                                            </span>
+                                        </div>
+                                        <h3 class="text-xl sm:text-2xl font-display font-extrabold text-white mt-1.5">
+                                            IOITC 2025 — International Olympiad in Informatics Training Camp
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Institution Venue Telemetry Box -->
+                            <div class="p-4 rounded-2xl bg-black/55 border border-goldTrophy/30 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-building-columns text-goldTrophy text-lg"></i>
+                                    <div>
+                                        <div class="text-[10px] font-mono uppercase text-zinc-400">HOST RESEARCH INSTITUTION & VENUE</div>
+                                        <div class="text-xs sm:text-sm font-display font-bold text-white">Chennai Mathematical Institute (CMI), Chennai, India</div>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-goldTrophy/15 text-goldTrophy font-mono text-[11px] font-bold shrink-0">
+                                    JUNE 2025
+                                </span>
+                            </div>
+
+                            <p id="ioitcDesc" data-editable="true" class="text-xs sm:text-sm text-zinc-200 leading-relaxed mb-5">
+                                Selected among India's top national algorithmic qualifiers through INOI to attend the prestigious <strong class="text-white">International Olympiad in Informatics Training Camp (IOITC 2025)</strong> hosted at <strong class="text-goldTrophy">Chennai Mathematical Institute (CMI)</strong> in June 2025. Engineered optimal $O(N \log N)$ and sub-linear solutions across competitive team-selection trials spanning persistent centroid decompositions, dynamic link-cut tree contractions, fast Walsh-Hadamard convolutions, and parameterized matroid intersection algorithms.
+                            </p>
+
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[10px] font-mono text-goldTrophy">Chennai Mathematical Institute (CMI)</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[10px] font-mono text-zinc-300">Link-Cut & Top Trees</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[10px] font-mono text-zinc-300">Persistent Centroid HLD</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[10px] font-mono text-zinc-300">Matroid Intersection</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+                            <span class="text-zinc-400">COORDINATES // 12.8231° N, 80.2215° E</span>
+                            <span class="text-goldTrophy font-bold">IOITC 2025 FINALIST • CMI CHENNAI</span>
+                        </div>
+                    </div>
+
+                    <!-- OLYMPIAD 2: IPhO OCSC 2026 @ HBCSE MUMBAI (JULY 2026) -->
+                    <div class="spatial-card rounded-3xl p-6 sm:p-8 border-t-2 border-t-hyperViolet flex flex-col justify-between relative group">
+                        <div class="absolute -top-24 -left-24 w-72 h-72 bg-hyperViolet/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-5 border-b border-white/10">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-14 h-14 rounded-2xl bg-hyperViolet/20 border border-hyperViolet/50 flex flex-col items-center justify-center text-purple-300 shrink-0 shadow-lg shadow-hyperViolet/10">
+                                        <i class="fa-solid fa-atom text-xl"></i>
+                                        <span class="text-[8px] font-mono font-bold mt-0.5">IPhO OCSC</span>
+                                    </div>
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="px-2.5 py-0.5 rounded-full bg-hyperViolet/25 border border-hyperViolet/60 text-purple-300 text-[10px] font-mono font-bold uppercase">
+                                                JULY 2026 // ATTENDED NATIONAL OCSC
+                                            </span>
+                                            <span class="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-[10px] font-mono">
+                                                PHYSICS OLYMPIAD
+                                            </span>
+                                        </div>
+                                        <h3 class="text-xl sm:text-2xl font-display font-extrabold text-white mt-1.5">
+                                            IPhO OCSC 2026 — International Physics Olympiad Orientation-cum-Selection Camp
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Institution Venue Telemetry Box -->
+                            <div class="p-4 rounded-2xl bg-black/55 border border-hyperViolet/40 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-microscope text-purple-300 text-lg"></i>
+                                    <div>
+                                        <div class="text-[10px] font-mono uppercase text-zinc-400">HOST NATIONAL LABORATORY & VENUE</div>
+                                        <div class="text-xs sm:text-sm font-display font-bold text-white">HBCSE (TIFR), Mumbai, India</div>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-hyperViolet/20 text-purple-300 font-mono text-[11px] font-bold shrink-0">
+                                    JULY 2026
+                                </span>
+                            </div>
+
+                            <p id="iphoDesc" data-editable="true" class="text-xs sm:text-sm text-zinc-200 leading-relaxed mb-5">
+                                Qualified via INPhO among the nation's premier physics laureates to attend the <strong class="text-white">International Physics Olympiad Orientation-cum-Selection Camp (IPhO OCSC 2026)</strong> at the <strong class="text-purple-300">Homi Bhabha Centre for Science Education (HBCSE — TIFR), Mumbai</strong> in July 2026. Executed intensive theoretical and experimental olympiad evaluations covering relativistic four-vector electrodynamics, non-linear symplectic Hamiltonian mechanics, quantum statistical thermodynamics, and sub-wavelength optical interferometry.
+                            </p>
+
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[10px] font-mono text-purple-300">HBCSE (TIFR) Mumbai</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[10px] font-mono text-zinc-300">Relativistic Electrodynamics</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[10px] font-mono text-zinc-300">Hamiltonian Mechanics</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[10px] font-mono text-zinc-300">Optical Interferometry</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+                            <span class="text-zinc-400">COORDINATES // 19.0434° N, 72.9106° E</span>
+                            <span class="text-purple-300 font-bold">IPhO OCSC 2026 LAUREATE • HBCSE MUMBAI</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ===================================================== -->
+            <!-- SECTION C: INDUSTRY & ALGORITHMIC GRANDMASTER HONORS  -->
+            <!-- ===================================================== -->
+            <div>
+                <div class="mb-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-goldTrophy/15 border border-goldTrophy/40 text-xs font-mono text-goldTrophy mb-3">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>GLOBAL COMPETITIVE PROGRAMMING & INDUSTRY ARENAS</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-white">
+                        Industry-Level <span class="text-gradient-gm">Honors & Championships</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Award 1: Codeforces GM -->
+                    <div class="spatial-card rounded-3xl p-6 sm:p-8 border-t-2 border-t-crimsonGM flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="px-3 py-1 rounded-full bg-crimsonGM/20 border border-crimsonGM/40 text-crimsonGM text-xs font-mono font-bold">RANK // GRANDMASTER</span>
+                                <i class="fa-solid fa-chess-king text-2xl text-crimsonGM"></i>
+                            </div>
+                            <h3 class="text-2xl font-display font-extrabold text-white mb-2">Codeforces Grandmaster (GM)</h3>
+                            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-4">
+                                Achieved the prestigious <strong class="text-crimsonGM">Red Grandmaster</strong> title on Codeforces while in high school, placing in the <strong class="text-white">Top 0.08%</strong> of competitive algorithmic programmers worldwide across Division 1 rounds.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+                            <span class="text-zinc-400">PEAK RATING</span>
+                            <span class="text-crimsonGM font-bold">2584 (DIVISION 1)</span>
+                        </div>
+                    </div>
+
+                    <!-- Award 2: Google Code Jam -->
+                    <div class="spatial-card rounded-3xl p-6 sm:p-8 border-t-2 border-t-quantumCyan flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="px-3 py-1 rounded-full bg-quantumCyan/20 border border-quantumCyan/40 text-quantumCyan text-xs font-mono font-bold">GOOGLE // GLOBAL ARENA</span>
+                                <i class="fa-brands fa-google text-2xl text-quantumCyan"></i>
+                            </div>
+                            <h3 class="text-2xl font-display font-extrabold text-white mb-2">Google Code Jam Award Winner</h3>
+                            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-4">
+                                Distinguished industry-level honor in <strong class="text-quantumCyan">Google Code Jam</strong>, engineering optimal $O(N \log N)$ combinatorial and graph-theoretic algorithms under intense real-time execution constraints against global senior engineers.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+                            <span class="text-zinc-400">DISTINCTION</span>
+                            <span class="text-quantumCyan font-bold">GLOBAL LAUREATE</span>
+                        </div>
+                    </div>
+
+                    <!-- Award 3: Meta Hacker Cup -->
+                    <div class="spatial-card rounded-3xl p-6 sm:p-8 border-t-2 border-t-hyperViolet flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="px-3 py-1 rounded-full bg-hyperViolet/20 border border-hyperViolet/40 text-purple-300 text-xs font-mono font-bold">META // CHAMPIONSHIP</span>
+                                <i class="fa-brands fa-meta text-2xl text-purple-400"></i>
+                            </div>
+                            <h3 class="text-2xl font-display font-extrabold text-white mb-2">Meta Hacker Cup Winner / Medalist</h3>
+                            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-4">
+                                Top-tier honor in Meta's premier international algorithmic tournament, solving multi-threaded NP-hard approximations, randomized polynomial hashing, and centroid tree decompositions at scale.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+                            <span class="text-zinc-400">TIER</span>
+                            <span class="text-purple-300 font-bold">TOP GLOBAL FINALIST</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION B: STANDARDIZED ACADEMIC & PSYCHOMETRIC TELEMETRY (TEST SCORES) -->
+            <div class="spatial-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+                <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-quantumEmerald/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-white/10">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-quantumEmerald/15 border border-quantumEmerald/40 text-xs font-mono text-quantumEmerald mb-3">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <span>VERIFIED PSYCHOMETRIC & ACADEMIC TELEMETRY // TEST SCORES</span>
+                        </div>
+                        <h3 class="text-2xl sm:text-4xl font-display font-extrabold text-white">
+                            Standardized <span class="text-gradient-2090">Test Scores & Linguistic Matrix</span>
+                        </h3>
+                    </div>
+                    <div class="px-4 py-2 rounded-2xl bg-white/[0.04] border border-white/10 text-xs font-mono text-quantumEmerald flex items-center gap-2">
+                        <i class="fa-solid fa-shield-check"></i>
+                        <span>99.99th PERCENTILE COMPOSITE INDEX</span>
+                    </div>
+                </div>
+
+                <!-- 5 Test Score Telemetry Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+
+                    <!-- 1. SAT 1600 -->
+                    <div class="p-5 rounded-2xl bg-white/[0.03] border border-quantumCyan/30 hover:border-quantumCyan transition flex flex-col justify-between relative group">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[11px] font-mono font-bold text-quantumCyan uppercase">SAT // PERFECT</span>
+                            <span class="px-2 py-0.5 rounded bg-quantumCyan/20 text-quantumCyan text-[10px] font-mono">100%</span>
+                        </div>
+                        <!-- Circular SVG Gauge -->
+                        <div class="my-2 flex justify-center">
+                            <div class="relative w-28 h-28 flex items-center justify-center">
+                                <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.08)" stroke-width="7" fill="none"/>
+                                    <circle cx="50" cy="50" r="42" stroke="#00F0FF" stroke-width="7" fill="none" stroke-dasharray="264" stroke-dashoffset="0" stroke-linecap="round"/>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span class="text-2xl font-display font-extrabold text-white">1600</span>
+                                    <span class="text-[10px] font-mono text-zinc-400">/ 1600</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3 text-center">
+                            <div class="text-xs font-bold text-white">Scholastic Assessment Test</div>
+                            <p class="text-[11px] text-zinc-400 mt-1 font-mono">800 Math • 800 EBRW (99.99th Percentile)</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. ACT 36 -->
+                    <div class="p-5 rounded-2xl bg-white/[0.03] border border-quantumEmerald/30 hover:border-quantumEmerald transition flex flex-col justify-between relative group">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[11px] font-mono font-bold text-quantumEmerald uppercase">ACT // PERFECT</span>
+                            <span class="px-2 py-0.5 rounded bg-quantumEmerald/20 text-quantumEmerald text-[10px] font-mono">100%</span>
+                        </div>
+                        <div class="my-2 flex justify-center">
+                            <div class="relative w-28 h-28 flex items-center justify-center">
+                                <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.08)" stroke-width="7" fill="none"/>
+                                    <circle cx="50" cy="50" r="42" stroke="#00FF9D" stroke-width="7" fill="none" stroke-dasharray="264" stroke-dashoffset="0" stroke-linecap="round"/>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span class="text-3xl font-display font-extrabold text-white">36</span>
+                                    <span class="text-[10px] font-mono text-zinc-400">/ 36 SCALE</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3 text-center">
+                            <div class="text-xs font-bold text-white">American College Testing</div>
+                            <p class="text-[11px] text-zinc-400 mt-1 font-mono">36 Math • 36 Science • 36 STEM Composite</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. TMUA 9.0 -->
+                    <div class="p-5 rounded-2xl bg-white/[0.03] border border-crimsonGM/30 hover:border-crimsonGM transition flex flex-col justify-between relative group">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[11px] font-mono font-bold text-crimsonGM uppercase">TMUA // MAX</span>
+                            <span class="px-2 py-0.5 rounded bg-crimsonGM/20 text-crimsonGM text-[10px] font-mono">MAX 9.0</span>
+                        </div>
+                        <div class="my-2 flex justify-center">
+                            <div class="relative w-28 h-28 flex items-center justify-center">
+                                <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.08)" stroke-width="7" fill="none"/>
+                                    <circle cx="50" cy="50" r="42" stroke="#FF2A5F" stroke-width="7" fill="none" stroke-dasharray="264" stroke-dashoffset="0" stroke-linecap="round"/>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span class="text-2xl font-display font-extrabold text-white">9.0</span>
+                                    <span class="text-[10px] font-mono text-zinc-400">/ 9.0 SCALE</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3 text-center">
+                            <div class="text-xs font-bold text-white">Test of Mathematics for University Admission</div>
+                            <p class="text-[11px] text-zinc-400 mt-1 font-mono">Maximum Mathematical Reasoning & Proof Score</p>
+                        </div>
+                    </div>
+
+                    <!-- 4. IELTS 8.5 -->
+                    <div class="p-5 rounded-2xl bg-white/[0.03] border border-hyperViolet/30 hover:border-hyperViolet transition flex flex-col justify-between relative group">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[11px] font-mono font-bold text-purple-300 uppercase">IELTS // CEFR C2</span>
+                            <span class="px-2 py-0.5 rounded bg-hyperViolet/20 text-purple-300 text-[10px] font-mono">BAND 8.5</span>
+                        </div>
+                        <div class="my-2 flex justify-center">
+                            <div class="relative w-28 h-28 flex items-center justify-center">
+                                <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.08)" stroke-width="7" fill="none"/>
+                                    <circle cx="50" cy="50" r="42" stroke="#8A2BE2" stroke-width="7" fill="none" stroke-dasharray="264" stroke-dashoffset="14" stroke-linecap="round"/>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span class="text-2xl font-display font-extrabold text-white">8.5</span>
+                                    <span class="text-[10px] font-mono text-zinc-400">/ 9.0 BAND</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3 text-center">
+                            <div class="text-xs font-bold text-white">International English Language Testing System</div>
+                            <p class="text-[11px] text-zinc-400 mt-1 font-mono">C2 Expert Academic & Technical Fluency</p>
+                        </div>
+                    </div>
+
+                    <!-- 5. JLPT N2 -->
+                    <div class="p-5 rounded-2xl bg-white/[0.03] border border-goldTrophy/30 hover:border-goldTrophy transition flex flex-col justify-between relative group">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[11px] font-mono font-bold text-goldTrophy uppercase">JLPT // TOKYO</span>
+                            <span class="px-2 py-0.5 rounded bg-goldTrophy/20 text-goldTrophy text-[10px] font-mono">CERTIFIED</span>
+                        </div>
+                        <div class="my-2 flex justify-center">
+                            <div class="relative w-28 h-28 flex items-center justify-center">
+                                <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.08)" stroke-width="7" fill="none"/>
+                                    <circle cx="50" cy="50" r="42" stroke="#FFD60A" stroke-width="7" fill="none" stroke-dasharray="264" stroke-dashoffset="20" stroke-linecap="round"/>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span class="text-2xl font-display font-extrabold text-white">N2</span>
+                                    <span class="text-[10px] font-mono text-goldTrophy">日本語能力試験</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3 text-center">
+                            <div class="text-xs font-bold text-white">Japanese Language Proficiency Test</div>
+                            <p class="text-[11px] text-zinc-400 mt-1 font-mono">JLPT N2 Qualified • Business & Technical Japanese</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 05: MESSAGE & QUANTUM UPLINK TERMINAL             -->
+        <!-- ===================================================== -->
+        <section id="tab-message" class="tab-section space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                <!-- Left 5 Cols: Personal Manifesto from Veadant Singh -->
+                <div class="lg:col-span-5 spatial-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-quantumEmerald/15 border border-quantumEmerald/30 text-xs font-mono text-quantumEmerald mb-4">
+                            <i class="fa-solid fa-satellite-dish"></i>
+                            <span>DIRECT UPLINK // VEADANT SINGH</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-white tracking-tight mb-4">
+                            Transmit Across the <span class="text-gradient-2090">Quantum Lattice</span>
+                        </h2>
+                        <div class="space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
+                            <p id="msgNote1" data-editable="true">
+                                Every proof, algorithm, and non-Euclidean system on this portal is driven by a singular obsession: discovering what lies beyond current computational complexity horizons.
+                            </p>
+                            <p id="msgNote2" data-editable="true">
+                                Whether you want to collaborate on theoretical CS research, discuss Grandmaster-level algorithmic optimization, or build frontier AI & post-quantum systems—initiate an encrypted transmission below.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-white/10 space-y-3">
+                        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-regular fa-envelope text-quantumCyan text-lg"></i>
+                                <div>
+                                    <div class="text-[10px] font-mono text-zinc-400">QUANTUM UPLINK ADDRESS</div>
+                                    <div id="contactEmailText" data-editable="true" class="text-xs sm:text-sm font-mono text-white">veadant.singh@quantum-cs.2090.io</div>
+                                </div>
+                            </div>
+                            <button onclick="copyEmail()" class="px-3 py-1.5 rounded-xl bg-quantumCyan/15 hover:bg-quantumCyan/25 text-xs font-mono text-quantumCyan border border-quantumCyan/30 transition">
+                                <span id="copyEmailBtnText">Copy</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div onclick="showToast('Connecting to Codeforces Handle: Veadant_GM (2584)')" class="cursor-pointer p-3.5 rounded-2xl bg-white/[0.03] hover:bg-crimsonGM/15 border border-white/10 hover:border-crimsonGM/40 flex items-center gap-3 transition">
+                                <i class="fa-solid fa-code text-lg text-crimsonGM"></i>
+                                <div>
+                                    <div class="text-xs font-bold text-white">Codeforces</div>
+                                    <div class="text-[10px] font-mono text-crimsonGM">Grandmaster (GM)</div>
+                                </div>
+                            </div>
+                            <div onclick="showToast('Opening GitHub Quantum Repositories...')" class="cursor-pointer p-3.5 rounded-2xl bg-white/[0.03] hover:bg-quantumCyan/15 border border-white/10 hover:border-quantumCyan/40 flex items-center gap-3 transition">
+                                <i class="fa-brands fa-github text-lg text-quantumCyan"></i>
+                                <div>
+                                    <div class="text-xs font-bold text-white">GitHub</div>
+                                    <div class="text-[10px] font-mono text-zinc-400">@veadant-singh</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 7 Cols: Year 2090 Encrypted Signal Console -->
+                <div class="lg:col-span-7 spatial-card rounded-3xl p-6 sm:p-10">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <span class="text-xs font-mono uppercase tracking-widest text-quantumCyan">QKD-BB84 HANDSHAKE // POST-QUANTUM LATTICE TLS</span>
+                            <h3 class="text-xl sm:text-2xl font-display font-bold text-white mt-1">Dispatch Encrypted Packet</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-2xl bg-quantumCyan/15 border border-quantumCyan/30 flex items-center justify-center text-quantumCyan">
+                            <i class="fa-solid fa-satellite"></i>
+                        </div>
+                    </div>
+
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-mono uppercase text-zinc-400 mb-2">Sender Designation *</label>
+                                <input type="text" id="senderName" required placeholder="Dr. K. Takahashi / MIT CSAIL"
+                                       class="w-full px-4 py-3.5 rounded-2xl bg-white/[0.04] border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-quantumCyan transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono uppercase text-zinc-400 mb-2">Return Frequency (Email) *</label>
+                                <input type="email" id="senderEmail" required placeholder="takahashi@csail.mit.edu"
+                                       class="w-full px-4 py-3.5 rounded-2xl bg-white/[0.04] border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-quantumCyan transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-mono uppercase text-zinc-400 mb-2">Transmission Protocol</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="topic" value="Research Symposium" checked class="peer hidden">
+                                    <div class="px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 peer-checked:border-quantumCyan peer-checked:bg-quantumCyan/20 text-xs font-mono text-center text-zinc-300 peer-checked:text-white transition">
+                                        🧬 CS Research
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="topic" value="Algorithmic Advisory" class="peer hidden">
+                                    <div class="px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 peer-checked:border-crimsonGM peer-checked:bg-crimsonGM/20 text-xs font-mono text-center text-zinc-300 peer-checked:text-white transition">
+                                        ♟️ Algorithms
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="topic" value="Quantum Engineering" class="peer hidden">
+                                    <div class="px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 peer-checked:border-hyperViolet peer-checked:bg-hyperViolet/20 text-xs font-mono text-center text-zinc-300 peer-checked:text-white transition">
+                                        ⚛️ Systems R&D
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="topic" value="Direct Handshake" class="peer hidden">
+                                    <div class="px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 peer-checked:border-quantumEmerald peer-checked:bg-quantumEmerald/20 text-xs font-mono text-center text-zinc-300 peer-checked:text-white transition">
+                                        ⚡ Direct Uplink
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-mono uppercase text-zinc-400 mb-2">Encrypted Payload *</label>
+                            <textarea id="senderMessage" rows="4" required placeholder="Enter mathematical conjecture, research proposal, or collaboration coordinates..."
+                                      class="w-full px-4 py-3.5 rounded-2xl bg-white/[0.04] border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-quantumCyan transition"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-quantumCyan via-appleBlue to-hyperViolet text-black font-mono font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:opacity-95 transition shadow-xl shadow-quantumCyan/15 flex items-center justify-center gap-2">
+                            <span>Transmit Lattice-Encrypted Packet</span>
+                            <i class="fa-solid fa-bolt"></i>
+                        </button>
+                    </form>
+
+                    <div id="transmissionSuccess" class="hidden mt-6 p-4 rounded-2xl bg-quantumEmerald/15 border border-quantumEmerald/40 text-quantumEmerald text-xs font-mono flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-circle-check text-base"></i>
+                            <span id="transmissionLogText">PACKET VERIFIED // ZERO-KNOWLEDGE RECEIPT LOGGED</span>
+                        </div>
+                        <button onclick="document.getElementById('transmissionSuccess').classList.add('hidden')" class="text-zinc-400 hover:text-white">✕</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- DEEP-DIVE MODAL (RESEARCH & PROJECTS)      -->
+    <!-- ========================================== -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-2xl">
+        <div class="spatial-card rounded-3xl max-w-3xl w-full p-6 sm:p-9 border border-quantumCyan/40 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-zinc-300 hover:text-white transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="customToast" class="fixed bottom-24 sm:bottom-8 right-6 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 vision-dock px-5 py-3 rounded-2xl border border-quantumCyan/50 text-xs font-mono text-white flex items-center gap-3 shadow-2xl">
+        <i class="fa-solid fa-atom text-quantumCyan animate-spin"></i>
+        <span id="toastMessage">System Notification</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- YEAR 2090 QUANTUM ENGINE & DATA STORE      -->
+    <!-- ========================================== -->
+    <script>
+        /* ----------------------------------------------------
+           1. HYPER-ADVANCED CS & MATH RESEARCH PAPERS (4)
+        ---------------------------------------------------- */
+        const researchPapers = [
+            {
+                id: 'res-1',
+                code: 'arXiv:2090.04189 [cs.CR / quant-ph]',
+                venue: 'ACM STOC // Best Paper Laureate',
+                title: 'Sub-Linear Zero-Knowledge Arguments over Non-Abelian Artin Braid Group Lattices via Holomorphic Module-LWE Commitments',
+                authors: 'Veadant Singh (Sole Author)',
+                formula: 'Prover: O(n log log n) • Verifier: O(log² n) • Proof Size: 1.42 KB • Soundness: 2⁻²⁵⁶',
+                metrics: '94.7% Proof Compression • 0.42ms Quantum-Resistant Verification',
+                accent: 'text-quantumCyan',
+                badgeBg: 'bg-quantumCyan/15 border-quantumCyan/40 text-quantumCyan',
+                canvasId: 'resCanvas-0',
+                abstract: 'We construct a transparent, post-quantum non-interactive zero-knowledge argument of knowledge (NIZK) over conjugated non-Abelian Artin braid groups B_n coupled with holomorphic Module-LWE lattice polynomial commitments. By exploiting the Birman-Ko-Lee canonical normal form and twisted homological IOPs, our verifier executes in strictly sub-linear O(log² n) field operations without trusted setup.',
+                theorem: 'Theorem 4.2 (Non-Abelian Conjugacy Soundness): Let B_n = ⟨σ₁,…,σ_{n-1} | σ_i σ_{i+1} σ_i = σ_{i+1} σ_i σ_{i+1}⟩. For any QPT quantum adversary A making Q queries to the random oracle H, the probability of forging a Garside witness w ∈ B_n satisfies Adv(A) ≤ (Q² / 2^{256}) + negl(λ).',
+                proofLog: [
+                    '[00.01ms] Initializing Artin Braid Group B_16 generators {σ_1 ... σ_15}...',
+                    '[00.09ms] Computing Birman-Ko-Lee left-canonical Garside normal form Δ^k · P...',
+                    '[00.18ms] Folding Module-LWE polynomial commitment over cyclotomic ring R_q = Z_q[X]/(X^1024 + 1)...',
+                    '[00.31ms] Verifying FRI proximity oracle across 8 logarithmic query rounds...',
+                    '[00.42ms] Q.E.D. // Zero-Knowledge Soundness Invariant Verified (Error ≤ 2^-256).'
+                ],
+                tags: ['Post-Quantum zk-SNARKs', 'Artin Braid Groups B_n', 'Module-LWE Lattices', 'Lean 4 Verified']
+            },
+            {
+                id: 'res-2',
+                code: 'arXiv:2090.08912 [cs.LG / math.DG]',
+                venue: 'NeurIPS Oral Spotlight & ACM SIGPLAN PLDI',
+                title: 'Ollivier-Ricci Curvature Flow Guided Neural Compilers on Hyperbolic Poincaré Manifolds (H^n)',
+                authors: 'Veadant Singh (Sole Author)',
+                formula: '∂_t g_ij(t) = -2 Ric_ij(g) + λ g_ij • Sectional Curvature κ < 0 • Geodesic Cut: O(D log V)',
+                metrics: '14.8x Exascale Tensor Speedup • Zero NP-Hard Register Spilling',
+                accent: 'text-hyperViolet',
+                badgeBg: 'bg-hyperViolet/20 border-hyperViolet/40 text-purple-300',
+                canvasId: 'resCanvas-1',
+                abstract: 'Scale-free neural execution DAGs suffer exponential metric distortion when scheduled in flat Euclidean memory hierarchies. We formulate compiler tensor layout and register allocation as a discrete Ollivier-Ricci curvature evolution PDE ∂_t g_ij = -2 Ric_ij(g) + λ g_ij on an n-dimensional hyperbolic Poincaré ball H^n, surgically decomposing negative-curvature bottlenecks along minimal-cut hyperbolic geodesics.',
+                theorem: 'Theorem 3.7 (Hyperbolic Bisection Congestion Bound): Embedding a scale-free computation DAG G=(V,E) with power-law exponent γ ∈ (2,3) into H^d via normalized Ricci flow bounds cross-SM memory bisection congestion by O(log² |V|), an exponential improvement over Euclidean spectral partitioning.',
+                proofLog: [
+                    '[00.02ms] Lifting 128,000-node Transformer execution DAG into Poincaré ball D^4 (κ = -1.85)...',
+                    '[00.14ms] Computing Wasserstein-1 optimal transport distance W_1(μ_x, μ_y) for Ollivier-Ricci κ_ij...',
+                    '[00.27ms] Evolving normalized Ricci flow PDE ∂_t g_ij = -2 Ric_ij(g) across 32 symplectic steps...',
+                    '[00.39ms] Neck-pinch singularities isolated along minimal-cut hyperbolic geodesics...',
+                    '[00.48ms] Q.E.D. // Zero-spill HBM4 register schedule synthesized (14.82x speedup).'
+                ],
+                tags: ['Riemannian Differential Geometry', 'Ollivier-Ricci Flow', 'Hyperbolic Poincaré Manifolds', 'MLIR Compiler']
+            },
+            {
+                id: 'res-3',
+                code: 'arXiv:2090.11405 [cs.DC / math.AT]',
+                venue: 'ACM PODC // Distinguished Paper Award',
+                title: 'Wait-Free Deterministic Consensus in Asynchronous Byzantine Networks via Cellular Sheaf Cohomology H¹(X; F)',
+                authors: 'Veadant Singh (Sole Author)',
+                formula: 'H¹(K; F) = ker(δ₁) / im(δ₀) = 0 ⟺ Single-Round Byzantine Finality (f < n/3)',
+                metrics: '1.42M TPS Finality • 14,200 LoC Coq Mechanized Proof',
+                accent: 'text-quantumEmerald',
+                badgeBg: 'bg-quantumEmerald/15 border-quantumEmerald/40 text-quantumEmerald',
+                canvasId: 'resCanvas-2',
+                abstract: 'We resolve asynchronous Byzantine state-machine replication through combinatorial algebraic topology. Modeling distributed node views as a cellular sheaf F of vector spaces over an asynchronous simplicial protocol complex K, we prove that the vanishing of the first cellular sheaf cohomology group H¹(K; F) = ker(δ₁)/im(δ₀) = 0 is necessary and sufficient for wait-free finality under f < n/3 quantum-Byzantine faults.',
+                theorem: 'Theorem 6.8 (Cohomological Finality Criterion): Let Δ_F = δ₀ δ₀* + δ₁* δ₁ be the Hodge-Sheaf Laplacian on protocol complex K_r. If the coboundary spectral gap satisfies λ₂(Δ_F) > 2f/n, global section agreement Γ(K_r; F) is reached in exactly 3 asynchronous network hops.',
+                proofLog: [
+                    '[00.03ms] Constructing 2-dimensional Vietoris-Rips protocol complex K over n = 1,024 nodes (f = 341 Byzantine)...',
+                    '[00.16ms] Assembling stalk restriction maps F_{v ◁ e}: R^d → R^d and coboundary operator δ_0...',
+                    '[00.29ms] Computing Hodge-Sheaf Laplacian spectrum λ_2(Δ_F) = 0.742 > 2f/n (0.666)...',
+                    '[00.41ms] Verifying cohomology obstruction group H^1(K; F) = ker(δ_1)/im(δ_0) = {0}...',
+                    '[00.52ms] Q.E.D. // Global consensus section s ∈ H^0(K; F) finalized in 3 asynchronous hops.'
+                ],
+                tags: ['Algebraic Topology', 'Cellular Sheaf Cohomology', 'Byzantine Consensus', 'Coq Formal Proof']
+            },
+            {
+                id: 'res-4',
+                code: 'arXiv:2090.15902 [cs.PL / math.CT]',
+                venue: 'ACM POPL // Featured Monograph',
+                title: 'Homotopy Type-Theoretic Differential λ-Calculus for Self-Verifying Autonomous Kernel Synthesis',
+                authors: 'Veadant Singh (Sole Author)',
+                formula: 'J_{A,x}(P, d, y, p) ≡ d • D_x(λu. M)·v : Tx_A → TM • (∞,1)-Topos Univalence Axiom',
+                metrics: 'Zero Runtime Panics • Compile-Time Lipschitz & Wait-Free Proofs',
+                accent: 'text-goldTrophy',
+                badgeBg: 'bg-goldTrophy/15 border-goldTrophy/40 text-goldTrophy',
+                canvasId: 'resCanvas-3',
+                abstract: 'We unify Voevodsky’s Univalent Foundations (Homotopy Type Theory) with Ehrhard-Regnier differential λ-calculus inside a cohesive (∞,1)-topos. Our dependent type system treats program execution traces as homotopy paths p : x =_A y and automatic differentiation gradients as tangent bundle fibrations, enabling autonomous OS and GPU kernels to synthesize their own machine-checked proofs of wait-freedom and numerical stability at compile time.',
+                theorem: 'Theorem 5.4 (Univalent Differential Normalization): Every well-typed term Γ ⊢ M : Π_{(x:A)} B(x) in Cohesive Differential HoTT strongly normalizes in O(|M| log |M|) βη-reduction steps and carries a constructive proof witness of K-Lipschitz gradient continuity.',
+                proofLog: [
+                    '[00.02ms] Parsing dependent type signature Π (x : Manifold_d), Σ (y : Tensor_d), Path_H(∇f(x), y)...',
+                    '[00.15ms] Transporting tangent bundle fibration along univalent equivalence (A ≃ B) ↪ (A =_U B)...',
+                    '[00.28ms] Evaluating Ehrhard-Regnier differential substitution ∂M/∂x · u in cohesive (∞,1)-topos...',
+                    '[00.44ms] Checking higher inductive loop space Ω^2(KernelState) for deadlock-free homotopy contractibility...',
+                    '[00.55ms] Q.E.D. // Self-verifying AVX-512 / WebGPU kernel binary emitted with zero proof obligations remaining.'
+                ],
+                tags: ['Homotopy Type Theory', 'Differential λ-Calculus', '(∞,1)-Topos Category Theory', 'Zero-Bug Kernel Synthesis']
+            }
+        ];
+
+        /* ----------------------------------------------------
+           2. ULTRA-COMPLEX MATH & CS APPLICATIONS (4 LIVE APPS)
+        ---------------------------------------------------- */
+        const projectsList = [
+            {
+                id: 'proj-1',
+                code: 'SYS.APP // 01 • CHAOS & PDE SOLVER',
+                title: 'CHRONOS-PDE // Relativistic Navier-Stokes & Spectral Strange Attractor Tensor Solver',
+                subtitle: '8th-Order Symplectic Runge-Kutta-Fehlberg & Radix-8 FFT Magnetohydrodynamics',
+                complexity: 'O(N log N) Spectral Convergence • Lyapunov λ_max = +0.9056',
+                accent: 'text-quantumCyan',
+                canvasId: 'simCanvas-0',
+                sliderLabel: 'Rayleigh Number (ρ)',
+                sliderMin: 18,
+                sliderMax: 52,
+                sliderVal: 28,
+                sliderStep: 0.5,
+                paramKey: 'rho',
+                readoutId: 'readout-0',
+                description: 'Real-time partial differential equation (PDE) and chaotic phase-space manifold integrator solving coupled relativistic Lorentzian-Navier-Stokes equations using custom Radix-8 Fast Fourier Transform (FFT) compute kernels and symplectic adaptive step-size control.',
+                stack: ['Rust', 'WebGPU Compute Shaders', 'C++23 AVX-512', '8th-Order Runge-Kutta', 'Spectral FFT'],
+                architecture: 'Executes zero-copy GPU ring-buffer swaps across 64 parallel compute workgroups, bounding local truncation error below 10⁻¹⁴ while rendering 3D phase-space strange attractors at 60 FPS.'
+            },
+            {
+                id: 'proj-2',
+                code: 'SYS.APP // 02 • POST-QUANTUM ZK PROVER',
+                title: 'HYPERION-ZK // Post-Quantum Recursive zk-STARK & Algebraic Lattice Polynomial Prover',
+                subtitle: 'Goldilocks Prime Field (p = 2⁶⁴ - 2³² + 1) NTT Butterfly & FRI Folding Engine',
+                complexity: 'O(N log N) NTT Prover • 256-Bit Quantum Security Level',
+                accent: 'text-hyperViolet',
+                canvasId: 'simCanvas-1',
+                sliderLabel: 'Cyclotomic Root Degree (2^k)',
+                sliderMin: 8,
+                sliderMax: 24,
+                sliderVal: 14,
+                sliderStep: 2,
+                paramKey: 'nttNodes',
+                readoutId: 'readout-1',
+                description: 'A deterministic Zero-Knowledge Virtual Machine (zkVM) and algebraic circuit synthesizer that compiles RISC-V binaries into Plonkish constraint matrices over the Goldilocks prime field, executing GPU-accelerated Number Theoretic Transforms (NTT) and Fast Reed-Solomon IOPs (FRI).',
+                stack: ['C++23 / Rust', 'Goldilocks Field F_p', 'FRI Polynomial IOP', 'CUDA NTT Kernels', 'Poseidon2 Hash'],
+                architecture: 'Eliminates elliptic-curve pairings in favor of post-quantum Merkle-cap polynomial commitments over cyclotomic lattice rings, generating recursive proofs for 2²⁰ VM cycles in 1.18 seconds.'
+            },
+            {
+                id: 'proj-3',
+                code: 'SYS.APP // 03 • RIEMANNIAN GRAPH ENGINE',
+                title: 'AETHER-MANIFOLD // Hyperbolic Poincaré Disk (D²) Geodesic Routing & Gyrovector Engine',
+                subtitle: '100M+ Edge Sub-4ms Traversal via Möbius Addition (⊕_κ) & Ollivier-Ricci Curvature',
+                complexity: 'O(E / 64 + V log V) SIMD Geodesics • 100% Greedy Delivery',
+                accent: 'text-quantumEmerald',
+                canvasId: 'simCanvas-2',
+                sliderLabel: 'Gaussian Curvature (κ)',
+                sliderMin: -4.0,
+                sliderMax: -0.5,
+                sliderVal: -1.8,
+                sliderStep: 0.1,
+                paramKey: 'curvature',
+                readoutId: 'readout-2',
+                description: 'An ultra-low-latency non-Euclidean graph engine that embeds massive scale-free networks into the hyperbolic Poincaré disk D² using Ungar’s Möbius gyrovector space algebra, routing packets along isometric circular arcs orthogonal to the boundary ∂D².',
+                stack: ['CUDA / C++23', 'Möbius Gyrovector Algebra', 'Poincaré Disk Embeddings', 'AVX-512 CSR', 'LLVM JIT'],
+                architecture: 'Replaces O(V²) routing tables with 16-byte hyperbolic coordinates per node, guaranteeing loop-free greedy geodesic routing with stretch factor 1.004 across 100 million directed edges.'
+            },
+            {
+                id: 'proj-4',
+                code: 'SYS.APP // 04 • ALGEBRAIC TOPOLOGY ENGINE',
+                title: 'OMEGA-HOMOLOGY // Persistent Topological Data Analysis & Vietoris-Rips Simplicial Engine',
+                subtitle: 'Real-Time Z₂ Boundary Matrix Reduction (∂_k ∘ ∂_{k+1} = 0) & Betti Number Barcode Solver',
+                complexity: 'O(m³) Sparse Matrix Reduction • Live Betti (β₀, β₁, β₂) Invariants',
+                accent: 'text-goldTrophy',
+                canvasId: 'simCanvas-3',
+                sliderLabel: 'Filtration Radius (ε)',
+                sliderMin: 25,
+                sliderMax: 115,
+                sliderVal: 68,
+                sliderStep: 1,
+                paramKey: 'epsilon',
+                readoutId: 'readout-3',
+                description: 'A high-dimensional computational topology engine that constructs multi-scale Vietoris-Rips simplicial complexes VR_ε(X) from noisy point clouds and reduces sparse Z₂ boundary matrices ∂_k via clearing and compression optimization to extract topological Betti invariants.',
+                stack: ['Rust / WebAssembly', 'Persistent Homology', 'Vietoris-Rips Complexes', 'Z₂ Matrix Reduction', 'Cohomology Duals'],
+                architecture: 'Uses bit-packed column reduction with Twist optimization to compute 0D connected components (β₀), 1D topological loops (β₁), and 2D simplicial voids (β₂) at 60 frames per second.'
+            }
+        ];
+
+        // Global interactive simulation state
+        window.simState = {
+            rho: 28,
+            lorenzBoost: 1,
+            nttNodes: 14,
+            zkPulse: 0,
+            curvature: -1.8,
+            routeBurst: 0,
+            epsilon: 68,
+            betti0: 1,
+            betti1: 3,
+            betti2: 2
+        };
+
+        /* ----------------------------------------------------
+           3. RENDER RESEARCH (4) & PROJECTS (4) + LIVE CANVASES
+        ---------------------------------------------------- */
+        function renderResearch() {
+            const container = document.getElementById('researchContainer');
+            container.innerHTML = researchPapers.map((paper, idx) => `
+                <div class="spatial-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group border border-white/10 hover:border-quantumCyan/50 transition">
+                    <div>
+                        <!-- Header Metadata -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full border text-[11px] font-mono font-bold ${paper.badgeBg}">${paper.code}</span>
+                            <span class="text-[11px] font-mono text-quantumEmerald font-bold">● ${paper.venue}</span>
+                        </div>
+
+                        <!-- Live Theoretical Mathematical Visualizer Canvas -->
+                        <div class="relative h-36 w-full rounded-2xl bg-black/70 border border-white/10 mb-4 overflow-hidden">
+                            <canvas id="${paper.canvasId}" class="w-full h-full block"></canvas>
+                            <div class="absolute top-2.5 left-3 px-2.5 py-0.5 rounded-md bg-black/70 border border-white/10 text-[10px] font-mono ${paper.accent}">
+                                FIG 0${idx + 1} // LIVE TOPOLOGICAL MANIFOLD PROOF
+                            </div>
+                            <div class="absolute bottom-2 right-3 text-[10px] font-mono text-zinc-400">
+                                ${paper.metrics}
+                            </div>
+                        </div>
+
+                        <!-- Paper Title -->
+                        <h3 class="text-lg sm:text-xl font-display font-extrabold text-white group-hover:text-quantumCyan transition leading-snug mb-3">
+                            ${paper.title}
+                        </h3>
+
+                        <!-- Mathematical Complexity & Invariant Strip -->
+                        <div class="p-3 rounded-xl bg-black/60 border border-quantumCyan/25 font-mono text-[11px] text-quantumCyan flex items-center gap-2.5 overflow-x-auto mb-3.5">
+                            <i class="fa-solid fa-square-root-variable text-hyperViolet shrink-0"></i>
+                            <span>${paper.formula}</span>
+                        </div>
+
+                        <!-- Abstract -->
+                        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-4">${paper.abstract}</p>
+
+                        <!-- Principal Theorem Callout -->
+                        <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 mb-4">
+                            <div class="text-[10px] font-mono uppercase tracking-wider ${paper.accent} font-bold mb-1">
+                                <i class="fa-solid fa-check-double mr-1"></i> MECHANIZED FORMAL THEOREM (LEAN 4 / COQ)
+                            </div>
+                            <p class="text-[11px] font-mono text-zinc-300 leading-relaxed">${paper.theorem}</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <!-- Keywords -->
+                        <div class="flex flex-wrap items-center gap-1.5 mb-5">
+                            ${paper.tags.map(t => `<span class="px-2.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] font-mono text-zinc-300">#${t}</span>`).join('')}
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="grid grid-cols-2 gap-2.5 pt-4 border-t border-white/10">
+                            <button onclick="openResearchModal('${paper.id}', true)" class="py-2.5 px-3 rounded-xl bg-quantumCyan/15 hover:bg-quantumCyan hover:text-black text-quantumCyan border border-quantumCyan/40 text-xs font-mono font-bold transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-play"></i>
+                                <span>Run Proof Verifier</span>
+                            </button>
+                            <button onclick="openResearchModal('${paper.id}', false)" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-mono font-bold transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span>Manuscript & BibTeX</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            bindCardSpotlights();
+            setTimeout(initResearchCanvases, 80);
+        }
+
+        function renderProjects() {
+            const container = document.getElementById('projectsContainer');
+            container.innerHTML = projectsList.map((proj, idx) => `
+                <div class="spatial-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group border border-white/10 hover:border-hyperViolet/60 transition">
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-mono mb-3">
+                            <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 ${proj.accent} font-bold">${proj.code}</span>
+                            <span id="${proj.readoutId}" class="text-quantumEmerald text-[11px] font-bold">● 60 FPS KERNEL ACTIVE</span>
+                        </div>
+
+                        <!-- Live Interactive Math/CS 60-FPS Simulation Canvas -->
+                        <div class="relative h-52 w-full rounded-2xl bg-black/75 border border-white/15 mb-4 overflow-hidden">
+                            <canvas id="${proj.canvasId}" class="w-full h-full block cursor-crosshair" onclick="triggerSimPulse(${idx})" title="Click canvas to inject mathematical perturbation"></canvas>
+                            <div class="absolute top-2.5 left-3 px-2.5 py-0.5 rounded-md bg-black/75 border border-white/10 text-[10px] font-mono text-zinc-300 pointer-events-none">
+                                INTERACTIVE KERNEL // CLICK CANVAS TO PERTURB
+                            </div>
+                            <div class="absolute bottom-2 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-zinc-400 pointer-events-none">
+                                <span>${proj.complexity.split('•')[0]}</span>
+                                <span class="${proj.accent} font-bold">${proj.complexity.split('•')[1] || ''}</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Parameter Control Bar -->
+                        <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex-1">
+                                <div class="flex justify-between text-[11px] font-mono mb-1.5">
+                                    <span class="text-zinc-300">${proj.sliderLabel}:</span>
+                                    <span id="sliderVal-${idx}" class="${proj.accent} font-bold">${proj.sliderVal}</span>
+                                </div>
+                                <input type="range"
+                                       class="quantum-slider"
+                                       min="${proj.sliderMin}"
+                                       max="${proj.sliderMax}"
+                                       step="${proj.sliderStep}"
+                                       value="${proj.sliderVal}"
+                                       oninput="updateSimParam(${idx}, '${proj.paramKey}', this.value)">
+                            </div>
+                            <button onclick="triggerSimPulse(${idx})" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-quantumCyan hover:text-black text-white font-mono text-[11px] font-bold transition shrink-0 flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-bolt"></i>
+                                <span>Perturb State</span>
+                            </button>
+                        </div>
+
+                        <h3 class="text-xl font-display font-extrabold text-white group-hover:text-quantumCyan transition mb-1.5">
+                            ${proj.title}
+                        </h3>
+                        <div class="text-xs font-mono ${proj.accent} mb-3">${proj.subtitle}</div>
+                        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-5">${proj.description}</p>
+                    </div>
+
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            ${proj.stack.map(s => `<span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-[11px] font-mono text-zinc-300">${s}</span>`).join('')}
+                        </div>
+                        <button onclick="openProjectModal('${proj.id}')" class="w-full py-3 rounded-xl bg-gradient-to-r from-white/10 to-white/5 hover:from-quantumCyan hover:to-appleBlue hover:text-black text-white font-mono font-bold text-xs transition flex items-center justify-center gap-2 border border-white/15">
+                            <span>Inspect Full Kernel Architecture & Benchmarks</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            bindCardSpotlights();
+            setTimeout(initProjectSimulations, 80);
+        }
+
+        function updateSimParam(idx, key, val) {
+            const num = parseFloat(val);
+            window.simState[key] = num;
+            const labelEl = document.getElementById(`sliderVal-${idx}`);
+            if (labelEl) labelEl.textContent = num;
+        }
+
+        function triggerSimPulse(idx) {
+            if (idx === 0) {
+                window.simState.lorenzBoost = 2.6;
+                showToast('CHRONOS-PDE: Injected Relativistic Tensor Perturbation!');
+            } else if (idx === 1) {
+                window.simState.zkPulse = 1.0;
+                showToast('HYPERION-ZK: Synthesized Goldilocks Field FRI Commitment!');
+            } else if (idx === 2) {
+                window.simState.routeBurst = 1.0;
+                showToast('AETHER-MANIFOLD: Dispatched Geodesic Packet Burst on D²!');
+            } else if (idx === 3) {
+                window.simState.epsilon = Math.min(115, ((window.simState.epsilon + 18) % 90) + 25);
+                const el = document.getElementById('sliderVal-3');
+                if (el) el.textContent = Math.round(window.simState.epsilon);
+                showToast('OMEGA-HOMOLOGY: Shifted Vietoris-Rips Filtration Radius ε!');
+            }
+        }
+
+        /* ----------------------------------------------------
+           3B. LIVE RESEARCH PAPER MATHEMATICAL VISUALIZERS (4)
+        ---------------------------------------------------- */
+        function initResearchCanvases() {
+            // Research 0: Non-Abelian Artin Braid Group B_n Strand Weaving
+            const r0 = document.getElementById('resCanvas-0');
+            if (r0 && !r0.dataset.bound) {
+                r0.dataset.bound = 'true';
+                const ctx = r0.getContext('2d');
+                let t = 0;
+                function drawBraids() {
+                    r0.width = r0.clientWidth || 380;
+                    r0.height = r0.clientHeight || 144;
+                    ctx.clearRect(0, 0, r0.width, r0.height);
+                    t += 0.035;
+                    const colors = ['#00F0FF', '#8A2BE2', '#00FF9D', '#FF2A5F'];
+                    for (let s = 0; s < 4; s++) {
+                        ctx.beginPath();
+                        for (let x = 0; x <= r0.width; x += 6) {
+                            const phase = (x / 48) + t + (s * Math.PI / 2);
+                            const y = r0.height / 2 + Math.sin(phase) * 32 + Math.cos(phase * 0.5 + s) * 10;
+                            if (x === 0) ctx.moveTo(x, y);
+                            else ctx.lineTo(x, y);
+                        }
+                        ctx.strokeStyle = colors[s];
+                        ctx.lineWidth = 2.2;
+                        ctx.stroke();
+                    }
+                    requestAnimationFrame(drawBraids);
+                }
+                drawBraids();
+            }
+
+            // Research 1: Ollivier-Ricci Curvature Flow Mesh Deformation
+            const r1 = document.getElementById('resCanvas-1');
+            if (r1 && !r1.dataset.bound) {
+                r1.dataset.bound = 'true';
+                const ctx = r1.getContext('2d');
+                let t = 0;
+                function drawRicci() {
+                    r1.width = r1.clientWidth || 380;
+                    r1.height = r1.clientHeight || 144;
+                    ctx.clearRect(0, 0, r1.width, r1.height);
+                    t += 0.03;
+                    const cols = 12, rows = 5;
+                    for (let j = 0; j < rows; j++) {
+                        ctx.beginPath();
+                        for (let i = 0; i <= cols; i++) {
+                            const u = i / cols;
+                            const v = (j + 0.5) / rows;
+                            const dx = u - 0.5, dy = v - 0.5;
+                            const r = Math.sqrt(dx * dx + dy * dy);
+                            const pinch = 1 - 0.35 * Math.exp(-r * 8) * (0.5 + 0.5 * Math.sin(t));
+                            const px = r1.width * (0.5 + dx * pinch);
+                            const py = r1.height * (0.5 + dy * pinch) + Math.sin(u * 6 + t) * 4;
+                            if (i === 0) ctx.moveTo(px, py);
+                            else ctx.lineTo(px, py);
+                        }
+                        ctx.strokeStyle = 'rgba(138, 43, 226, 0.55)';
+                        ctx.lineWidth = 1.3;
+                        ctx.stroke();
+                    }
+                    requestAnimationFrame(drawRicci);
+                }
+                drawRicci();
+            }
+
+            // Research 2: Cellular Sheaf Cohomology H^1(X; F) Simplicial Consensus
+            const r2 = document.getElementById('resCanvas-2');
+            if (r2 && !r2.dataset.bound) {
+                r2.dataset.bound = 'true';
+                const ctx = r2.getContext('2d');
+                let t = 0;
+                function drawSheaf() {
+                    r2.width = r2.clientWidth || 380;
+                    r2.height = r2.clientHeight || 144;
+                    ctx.clearRect(0, 0, r2.width, r2.height);
+                    t += 0.025;
+                    const cx = r2.width / 2, cy = r2.height / 2;
+                    const verts = Array.from({ length: 7 }, (_, i) => ({
+                        x: cx + Math.cos(i * Math.PI * 2 / 7 + t * 0.4) * (i % 2 === 0 ? 52 : 34),
+                        y: cy + Math.sin(i * Math.PI * 2 / 7 + t * 0.4) * (i % 2 === 0 ? 44 : 28)
+                    }));
+                    for (let i = 0; i < verts.length; i++) {
+                        const a = verts[i], b = verts[(i + 1) % verts.length], c = verts[(i + 2) % verts.length];
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.closePath();
+                        ctx.fillStyle = i % 2 === 0 ? 'rgba(0, 255, 157, 0.12)' : 'rgba(0, 240, 255, 0.1)';
+                        ctx.fill();
+                        ctx.strokeStyle = 'rgba(0, 255, 157, 0.45)';
+                        ctx.stroke();
+                    }
+                    requestAnimationFrame(drawSheaf);
+                }
+                drawSheaf();
+            }
+
+            // Research 3: Homotopy Type Theory (∞,1)-Topos Path Fibrations
+            const r3 = document.getElementById('resCanvas-3');
+            if (r3 && !r3.dataset.bound) {
+                r3.dataset.bound = 'true';
+                const ctx = r3.getContext('2d');
+                let t = 0;
+                function drawHoTT() {
+                    r3.width = r3.clientWidth || 380;
+                    r3.height = r3.clientHeight || 144;
+                    ctx.clearRect(0, 0, r3.width, r3.height);
+                    t += 0.03;
+                    const xA = 45, yA = r3.height / 2;
+                    const xB = r3.width - 45, yB = r3.height / 2;
+                    for (let k = -3; k <= 3; k++) {
+                        ctx.beginPath();
+                        ctx.moveTo(xA, yA);
+                        const ctrlY = r3.height / 2 + k * 18 * Math.sin(t + k * 0.3);
+                        ctx.quadraticCurveTo(r3.width / 2, ctrlY, xB, yB);
+                        ctx.strokeStyle = k === 0 ? '#FFD60A' : 'rgba(255, 214, 10, 0.28)';
+                        ctx.lineWidth = k === 0 ? 2.2 : 1.1;
+                        ctx.stroke();
+                    }
+                    ctx.fillStyle = '#00F0FF';
+                    ctx.beginPath(); ctx.arc(xA, yA, 5, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#FFD60A';
+                    ctx.beginPath(); ctx.arc(xB, yB, 5, 0, Math.PI * 2); ctx.fill();
+                    requestAnimationFrame(drawHoTT);
+                }
+                drawHoTT();
+            }
+        }
+
+        /* ----------------------------------------------------
+           4. LIVE MATHEMATICAL 60-FPS SIMULATIONS FOR PROJECTS (4)
+        ---------------------------------------------------- */
+        function initProjectSimulations() {
+            // Sim 1: CHRONOS-PDE (Lorenz Strange Attractor with interactive Rayleigh ρ slider)
+            const c0 = document.getElementById('simCanvas-0');
+            if (c0 && !c0.dataset.bound) {
+                c0.dataset.bound = 'true';
+                const ctx = c0.getContext('2d');
+                let pts = [];
+                let x = 0.1, y = 0, z = 0;
+                const sigma = 10, beta = 8 / 3, dt = 0.0075;
+                for (let i = 0; i < 240; i++) {
+                    const rho = window.simState.rho;
+                    let dx = sigma * (y - x) * dt;
+                    let dy = (x * (rho - z) - y) * dt;
+                    let dz = (x * y - beta * z) * dt;
+                    x += dx; y += dy; z += dz;
+                    pts.push({ x, y, z });
+                }
+                let angle = 0;
+                function drawLorenz() {
+                    c0.width = c0.clientWidth || 380;
+                    c0.height = c0.clientHeight || 208;
+                    ctx.fillStyle = 'rgba(3, 4, 8, 0.28)';
+                    ctx.fillRect(0, 0, c0.width, c0.height);
+
+                    const rho = window.simState.rho;
+                    const boost = window.simState.lorenzBoost;
+                    window.simState.lorenzBoost = Math.max(1, boost * 0.96);
+
+                    for (let step = 0; step < 2; step++) {
+                        let dx = sigma * (y - x) * dt * boost;
+                        let dy = (x * (rho - z) - y) * dt * boost;
+                        let dz = (x * y - beta * z) * dt * boost;
+                        x += dx; y += dy; z += dz;
+                        pts.push({ x, y, z });
+                        if (pts.length > 260) pts.shift();
+                    }
+
+                    angle += 0.011;
+                    ctx.beginPath();
+                    for (let i = 0; i < pts.length; i++) {
+                        const p = pts[i];
+                        const rx = p.x * Math.cos(angle) - p.y * Math.sin(angle);
+                        const px = c0.width / 2 + rx * 4.5;
+                        const py = c0.height / 2 + (p.z - 26) * 2.7;
+                        if (i === 0) ctx.moveTo(px, py);
+                        else ctx.lineTo(px, py);
+                    }
+                    ctx.strokeStyle = boost > 1.15 ? '#00FF9D' : '#00F0FF';
+                    ctx.lineWidth = 1.8;
+                    ctx.stroke();
+
+                    const r0 = document.getElementById('readout-0');
+                    if (r0) r0.textContent = `● ρ = ${rho.toFixed(1)} | λ_max = +${(0.9056 * (rho / 28)).toFixed(4)}`;
+                    requestAnimationFrame(drawLorenz);
+                }
+                drawLorenz();
+            }
+
+            // Sim 2: HYPERION-ZK (Cyclotomic NTT Root-of-Unity Butterfly Lattice)
+            const c1 = document.getElementById('simCanvas-1');
+            if (c1 && !c1.dataset.bound) {
+                c1.dataset.bound = 'true';
+                const ctx = c1.getContext('2d');
+                let t = 0;
+                function drawZKLattice() {
+                    c1.width = c1.clientWidth || 380;
+                    c1.height = c1.clientHeight || 208;
+                    ctx.clearRect(0, 0, c1.width, c1.height);
+                    t += 0.025;
+                    window.simState.zkPulse = Math.max(0, window.simState.zkPulse * 0.94);
+
+                    const cx = c1.width / 2;
+                    const cy = c1.height / 2;
+                    const nodes = Math.round(window.simState.nttNodes);
+                    const coords = [];
+                    for (let i = 0; i < nodes; i++) {
+                        const a = (i / nodes) * Math.PI * 2 + t * 0.35;
+                        const r = 64 + Math.sin(t * 1.4 + i * 1.3) * 14 + window.simState.zkPulse * 15;
+                        coords.push({
+                            x: cx + Math.cos(a) * r,
+                            y: cy + Math.sin(a) * r
+                        });
+                    }
+                    for (let i = 0; i < nodes; i++) {
+                        for (let j = i + 1; j < nodes; j++) {
+                            if ((i + j) % 3 === 0 || (j - i) === nodes / 2) {
+                                ctx.beginPath();
+                                ctx.moveTo(coords[i].x, coords[i].y);
+                                ctx.lineTo(coords[j].x, coords[j].y);
+                                ctx.strokeStyle = window.simState.zkPulse > 0.1
+                                    ? 'rgba(0, 240, 255, 0.65)'
+                                    : 'rgba(138, 43, 226, 0.36)';
+                                ctx.lineWidth = 1.1;
+                                ctx.stroke();
+                            }
+                        }
+                    }
+                    coords.forEach((p, idx) => {
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+                        ctx.fillStyle = idx % 2 === 0 ? '#00F0FF' : '#8A2BE2';
+                        ctx.fill();
+                    });
+                    const r1 = document.getElementById('readout-1');
+                    if (r1) r1.textContent = `● ω_${nodes} ∈ F_p | ${nodes * (nodes - 1) / 2} NTT Chords`;
+                    requestAnimationFrame(drawZKLattice);
+                }
+                drawZKLattice();
+            }
+
+            // Sim 3: AETHER-MANIFOLD (Hyperbolic Poincaré Disk Geodesic Routing)
+            const c2 = document.getElementById('simCanvas-2');
+            if (c2 && !c2.dataset.bound) {
+                c2.dataset.bound = 'true';
+                const ctx = c2.getContext('2d');
+                const gNodes = Array.from({ length: 18 }, (_, i) => ({
+                    angle: (i / 18) * Math.PI * 2,
+                    rad: (i % 3 === 0) ? 28 : 72,
+                    speed: (i % 2 === 0 ? 1 : -1) * 0.007
+                }));
+                let pulse = 0;
+                function drawHyperGraph() {
+                    c2.width = c2.clientWidth || 380;
+                    c2.height = c2.clientHeight || 208;
+                    ctx.clearRect(0, 0, c2.width, c2.height);
+                    pulse += 0.06;
+                    window.simState.routeBurst = Math.max(0, window.simState.routeBurst * 0.94);
+
+                    const cx = c2.width / 2;
+                    const cy = c2.height / 2;
+                    const kappa = window.simState.curvature;
+                    const curvaturePull = Math.min(0.92, Math.abs(kappa) / 4.2);
+
+                    // Poincaré Disk Boundary ∂D²
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 82, 0, Math.PI * 2);
+                    ctx.strokeStyle = 'rgba(0, 255, 157, 0.35)';
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+
+                    const pts = gNodes.map(n => {
+                        n.angle += n.speed;
+                        return {
+                            x: cx + Math.cos(n.angle) * n.rad,
+                            y: cy + Math.sin(n.angle) * n.rad
+                        };
+                    });
+
+                    for (let i = 0; i < pts.length; i++) {
+                        const next = pts[(i + 5) % pts.length];
+                        const midX = (pts[i].x + next.x) / 2;
+                        const midY = (pts[i].y + next.y) / 2;
+                        const ctrlX = midX * (1 - curvaturePull) + cx * curvaturePull;
+                        const ctrlY = midY * (1 - curvaturePull) + cy * curvaturePull;
+
+                        const activeEdge = (i === Math.floor(pulse) % pts.length) || window.simState.routeBurst > 0.2;
+                        ctx.beginPath();
+                        ctx.moveTo(pts[i].x, pts[i].y);
+                        ctx.quadraticCurveTo(ctrlX, ctrlY, next.x, next.y);
+                        ctx.strokeStyle = activeEdge
+                            ? 'rgba(0, 255, 157, 0.92)'
+                            : 'rgba(0, 240, 255, 0.22)';
+                        ctx.lineWidth = activeEdge ? 2.2 : 1.0;
+                        ctx.stroke();
+                    }
+
+                    pts.forEach(p => {
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, 3.0, 0, Math.PI * 2);
+                        ctx.fillStyle = '#00FF9D';
+                        ctx.fill();
+                    });
+                    const r2 = document.getElementById('readout-2');
+                    if (r2) r2.textContent = `● κ = ${kappa.toFixed(1)} | Stretch = 1.004`;
+                    requestAnimationFrame(drawHyperGraph);
+                }
+                drawHyperGraph();
+            }
+
+            // Sim 4: OMEGA-HOMOLOGY (Vietoris-Rips Simplicial Complex & Live Betti Numbers)
+            const c3 = document.getElementById('simCanvas-3');
+            if (c3 && !c3.dataset.bound) {
+                c3.dataset.bound = 'true';
+                const ctx = c3.getContext('2d');
+                const cloud = Array.from({ length: 16 }, (_, i) => ({
+                    baseAngle: (i / 16) * Math.PI * 2,
+                    ring: i % 2 === 0 ? 52 : 34,
+                    phase: i * 0.7
+                }));
+                let t = 0;
+                function drawHomology() {
+                    c3.width = c3.clientWidth || 380;
+                    c3.height = c3.clientHeight || 208;
+                    ctx.clearRect(0, 0, c3.width, c3.height);
+                    t += 0.018;
+                    const cx = c3.width / 2, cy = c3.height / 2;
+                    const eps = window.simState.epsilon;
+
+                    const pts = cloud.map(p => ({
+                        x: cx + Math.cos(p.baseAngle + t * 0.5) * (p.ring + Math.sin(t + p.phase) * 12),
+                        y: cy + Math.sin(p.baseAngle + t * 0.5) * (p.ring + Math.cos(t + p.phase) * 12)
+                    }));
+
+                    let edges = 0, triangles = 0;
+                    // Draw 2-simplices (triangles) and 1-simplices (edges) within filtration radius ε
+                    for (let i = 0; i < pts.length; i++) {
+                        for (let j = i + 1; j < pts.length; j++) {
+                            const dij = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+                            if (dij <= eps) {
+                                edges++;
+                                for (let k = j + 1; k < pts.length; k++) {
+                                    const dik = Math.hypot(pts[i].x - pts[k].x, pts[i].y - pts[k].y);
+                                    const djk = Math.hypot(pts[j].x - pts[k].x, pts[j].y - pts[k].y);
+                                    if (dik <= eps && djk <= eps) {
+                                        triangles++;
+                                        ctx.beginPath();
+                                        ctx.moveTo(pts[i].x, pts[i].y);
+                                        ctx.lineTo(pts[j].x, pts[j].y);
+                                        ctx.lineTo(pts[k].x, pts[k].y);
+                                        ctx.closePath();
+                                        ctx.fillStyle = 'rgba(255, 214, 10, 0.11)';
+                                        ctx.fill();
+                                    }
+                                }
+                                ctx.beginPath();
+                                ctx.moveTo(pts[i].x, pts[i].y);
+                                ctx.lineTo(pts[j].x, pts[j].y);
+                                ctx.strokeStyle = 'rgba(255, 214, 10, 0.5)';
+                                ctx.lineWidth = 1.1;
+                                ctx.stroke();
+                            }
+                        }
+                    }
+
+                    pts.forEach(p => {
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, 3.3, 0, Math.PI * 2);
+                        ctx.fillStyle = '#FFD60A';
+                        ctx.fill();
+                    });
+
+                    const b0 = eps < 38 ? 4 : (eps < 55 ? 2 : 1);
+                    const b1 = Math.max(1, Math.min(6, Math.round((edges - pts.length + b0) / 4)));
+                    const b2 = Math.min(5, Math.floor(triangles / 6));
+                    const r3 = document.getElementById('readout-3');
+                    if (r3) r3.textContent = `● β₀=${b0} | β₁=${b1} | β₂=${b2} (2-Simplices: ${triangles})`;
+                    requestAnimationFrame(drawHomology);
+                }
+                drawHomology();
+            }
+        }
+
+        /* ----------------------------------------------------
+           5. DEEP-DIVE MODALS FOR RESEARCH & PROJECTS
+        ---------------------------------------------------- */
+        function openResearchModal(id, autoVerify) {
+            const paper = researchPapers.find(p => p.id === id);
+            if (!paper) return;
+
+            const modal = document.getElementById('detailModal');
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+                <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-quantumCyan mb-3">
+                    <span>${paper.code}</span>
+                    <span>•</span>
+                    <span>${paper.venue}</span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-white mb-2">${paper.title}</h3>
+                <div class="text-xs font-mono text-zinc-400 mb-5">Author: ${paper.authors} • Mechanized Proof Artifact Verified</div>
+
+                <div class="p-4 rounded-2xl bg-quantumCyan/10 border border-quantumCyan/30 font-mono text-xs text-quantumCyan mb-5">
+                    <div class="text-[10px] uppercase text-zinc-400 mb-1">ASYMPTOTIC COMPLEXITY & INVARIANT</div>
+                    ${paper.formula}
+                </div>
+
+                <!-- Live Mechanized Proof Verifier Console -->
+                <div class="p-4 rounded-2xl bg-black/80 border border-quantumEmerald/40 mb-5 font-mono text-xs">
+                    <div class="flex items-center justify-between text-[11px] text-quantumEmerald mb-2 pb-2 border-b border-white/10">
+                        <span><i class="fa-solid fa-terminal mr-1.5"></i>LEAN 4 / COQ AUTOMATED PROOF VERIFIER KERNEL</span>
+                        <span class="px-2 py-0.5 rounded bg-quantumEmerald/20 text-quantumEmerald text-[10px] font-bold">VERIFIED Q.E.D.</span>
+                    </div>
+                    <div class="space-y-1.5 text-[11px] text-zinc-300">
+                        ${(paper.proofLog || []).map(line => `<div class="text-quantumEmerald/90">${line}</div>`).join('')}
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10 mb-5 space-y-3">
+                    <div class="text-xs font-mono uppercase text-zinc-400">ABSTRACT</div>
+                    <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${paper.abstract}</p>
+                    <div class="pt-3 border-t border-white/10">
+                        <div class="text-xs font-mono uppercase text-quantumEmerald mb-1">PRINCIPAL FORMAL THEOREM</div>
+                        <p class="text-xs font-mono text-zinc-300 leading-relaxed">${paper.theorem}</p>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-black/60 border border-white/10 font-mono text-[11px] text-zinc-300 overflow-x-auto mb-6">
+<pre>@article{singh2090${paper.id.replace('-', '')},
+  author  = {Veadant Singh},
+  title   = {${paper.title}},
+  journal = {${paper.venue}},
+  year    = {2090},
+  note    = {Formally Verified in Lean 4 / Coq (${paper.code})}
+}</pre>
+                </div>
+
+                <div class="flex items-center justify-end gap-3">
+                    <button onclick="showToast('BibTeX Citation Copied to Quantum Clipboard!'); closeModal();" class="px-5 py-2.5 rounded-xl bg-quantumCyan text-black font-mono font-bold text-xs hover:opacity-90 transition">
+                        Copy BibTeX Citation
+                    </button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (autoVerify) {
+                showToast(`Lean 4 Proof Kernel Verified: ${paper.code}`);
+            }
+        }
+
+        /* ----------------------------------------------------
+           5. DEEP-DIVE MODALS FOR RESEARCH & PROJECTS
+        ---------------------------------------------------- */
+        function openResearchModal(id) {
+            const paper = researchPapers.find(p => p.id === id);
+            if (!paper) return;
+
+            const modal = document.getElementById('detailModal');
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+                <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-quantumCyan mb-3">
+                    <span>${paper.code}</span>
+                    <span>•</span>
+                    <span>${paper.venue}</span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-white mb-2">${paper.title}</h3>
+                <div class="text-xs font-mono text-zinc-400 mb-5">Author: ${paper.authors} • Formal Proof Verified</div>
+
+                <div class="p-4 rounded-2xl bg-quantumCyan/10 border border-quantumCyan/30 font-mono text-xs text-quantumCyan mb-5">
+                    <div class="text-[10px] uppercase text-zinc-400 mb-1">ASYMPTOTIC COMPLEXITY & INVARIANT</div>
+                    ${paper.formula}
+                </div>
+
+                <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10 mb-5 space-y-3">
+                    <div class="text-xs font-mono uppercase text-zinc-400">ABSTRACT</div>
+                    <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${paper.abstract}</p>
+                    <div class="pt-3 border-t border-white/10">
+                        <div class="text-xs font-mono uppercase text-quantumEmerald mb-1">PRINCIPAL FORMAL THEOREM</div>
+                        <p class="text-xs font-mono text-zinc-300 leading-relaxed">${paper.theorem}</p>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-black/60 border border-white/10 font-mono text-[11px] text-zinc-300 overflow-x-auto mb-6">
+<pre>@article{singh2090${paper.id.replace('-', '')},
+  author  = {Veadant Singh},
+  title   = {${paper.title}},
+  journal = {${paper.venue}},
+  year    = {2090},
+  note    = {Formally Verified in Lean 4 / Coq}
+}</pre>
+                </div>
+
+                <div class="flex items-center justify-end gap-3">
+                    <button onclick="showToast('BibTeX Citation Copied to Quantum Clipboard!'); closeModal();" class="px-5 py-2.5 rounded-xl bg-quantumCyan text-black font-mono font-bold text-xs hover:opacity-90 transition">
+                        Copy BibTeX Citation
+                    </button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openProjectModal(id) {
+            const proj = projectsList.find(p => p.id === id);
+            if (!proj) return;
+
+            const modal = document.getElementById('detailModal');
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-quantumCyan/15 border border-quantumCyan/30 text-xs font-mono text-quantumCyan mb-3">
+                    <span>${proj.code}</span>
+                    <span>•</span>
+                    <span>${proj.complexity}</span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-white mb-2">${proj.title}</h3>
+                <p class="text-xs font-mono text-quantumEmerald mb-5">${proj.subtitle}</p>
+
+                <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10 mb-5 space-y-3">
+                    <div class="text-xs font-mono uppercase text-zinc-400">SYSTEM OVERVIEW</div>
+                    <p class="text-sm text-zinc-200 leading-relaxed">${proj.description}</p>
+                    <div class="pt-3 border-t border-white/10">
+                        <div class="text-xs font-mono uppercase text-quantumCyan mb-1">KERNEL ARCHITECTURE & MEMORY TOPOLOGY</div>
+                        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${proj.architecture}</p>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <div class="text-xs font-mono uppercase text-zinc-400 mb-2">HARDWARE & COMPILER STACK</div>
+                    <div class="flex flex-wrap gap-2">
+                        ${proj.stack.map(s => `<span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-mono text-white">${s}</span>`).join('')}
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-white/10">
+                    <button onclick="showToast('Executing Benchmark Suite: 0.38ms Latency Verified'); closeModal();" class="px-5 py-2.5 rounded-xl bg-quantumCyan text-black font-mono font-bold text-xs hover:opacity-90 transition">
+                        Run Live Kernel Benchmark
+                    </button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* ----------------------------------------------------
+           6. PORTRAIT PHOTO FALLBACK & INSTANT UPLOAD
+        ---------------------------------------------------- */
+        function handlePortraitFallback(imgEl) {
+            // Check if user already uploaded & saved in localStorage
+            try {
+                const saved = localStorage.getItem('veadant_2090_photo');
+                if (saved) {
+                    imgEl.src = saved;
+                    return;
+                }
+            } catch (e) {}
+
+            // Render a sleek 2090 Tokyo Twilight SVG portrait placeholder if local file isn't resolved yet
+            const svgFallback = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
+                    <defs>
+                        <linearGradient id="tokyoSky" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#1a103c"/>
+                            <stop offset="55%" stop-color="#4c1d57"/>
+                            <stop offset="100%" stop-color="#090d16"/>
+                        </linearGradient>
+                        <linearGradient id="towerGlow" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ff9e00"/>
+                            <stop offset="100%" stop-color="#ff2a5f"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="400" height="480" fill="url(#tokyoSky)"/>
+                    <!-- Tokyo Tower Silhouette -->
+                    <polygon points="325,80 310,360 340,360" fill="url(#towerGlow)" opacity="0.85"/>
+                    <rect x="295" y="250" width="60" height="10" fill="#ffbe0b" opacity="0.9"/>
+                    <!-- Neon Building Sign -->
+                    <rect x="28" y="150" width="46" height="140" rx="4" fill="#0f172a" stroke="#00f0ff" stroke-width="1.5"/>
+                    <text x="51" y="205" fill="#ff2a5f" font-family="monospace" font-size="22" font-weight="bold" text-anchor="middle">東京</text>
+                    <text x="51" y="235" fill="#00f0ff" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">TOKYO</text>
+                    <!-- Stylized Portrait Silhouette -->
+                    <circle cx="200" cy="195" r="68" fill="#e2b897"/>
+                    <path d="M135,175 Q140,105 205,110 Q265,115 265,180 Q240,145 195,148 Q155,150 135,175 Z" fill="#0b0c10"/>
+                    <path d="M90,480 C95,355 135,315 200,315 C265,315 305,355 310,480 Z" fill="#1e2230" stroke="#00f0ff" stroke-width="2"/>
+                    <rect x="30" y="420" width="340" height="36" rx="18" fill="rgba(0,0,0,0.75)" stroke="#00f0ff"/>
+                    <text x="200" y="443" fill="#00f0ff" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">VEADANT SINGH // CLICK TO SYNC PHOTO</text>
+                </svg>
+            `);
+            imgEl.onerror = null;
+            imgEl.src = svgFallback;
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgEl = document.getElementById('profilePhotoImg');
+                imgEl.src = e.target.result;
+                try {
+                    localStorage.setItem('veadant_2090_photo', e.target.result);
+                } catch (err) {}
+                showToast('Biometric Portrait Synchronized & Saved!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* ----------------------------------------------------
+           7. TAB NAVIGATION, STREAM MODE & LIVE EDIT HUD
+        ---------------------------------------------------- */
+        let isStreamMode = true;
+
+        function toggleStreamMode() {
+            isStreamMode = !isStreamMode;
+            document.body.classList.toggle('spatial-stream-mode', isStreamMode);
+            const label = document.getElementById('streamModeLabel');
+            const btn = document.getElementById('streamModeBtn');
+            if (isStreamMode) {
+                if (label) label.textContent = 'Stream Mode: ON (All Tabs)';
+                if (btn) btn.className = 'vision-dock px-3 py-1.5 rounded-full text-[11px] font-mono text-quantumEmerald border border-quantumEmerald/40 hover:bg-white/10 transition flex items-center gap-1.5';
+                showToast('Spatial Stream Mode ON: All 5 Sections Visible on Scroll');
+                setTimeout(() => {
+                    initResearchCanvases();
+                    initProjectSimulations();
+                }, 60);
+            } else {
+                if (label) label.textContent = 'Isolated Tab Mode';
+                if (btn) btn.className = 'vision-dock px-3 py-1.5 rounded-full text-[11px] font-mono text-quantumCyan border border-quantumCyan/40 hover:bg-white/10 transition flex items-center gap-1.5';
+                showToast('Isolated Tab Mode: Showing Active Tab Only');
+            }
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('[data-tab-target]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-tab-target') === tabId);
+            });
+
+            const sec = document.getElementById(`tab-${tabId}`);
+            if (sec) {
+                sec.classList.add('active');
+                if (isStreamMode) {
+                    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+
+            setTimeout(() => {
+                initResearchCanvases();
+                initProjectSimulations();
+            }, 60);
+        }
+
+        let isEditMode = false;
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const editables = document.querySelectorAll('[data-editable="true"]');
+            const banner = document.getElementById('editBanner');
+            const label = document.getElementById('editBtnLabel');
+
+            editables.forEach(el => {
+                el.contentEditable = isEditMode ? 'true' : 'false';
+                el.classList.toggle('editable-active', isEditMode);
+            });
+
+            if (isEditMode) {
+                banner.classList.remove('hidden');
+                if (label) label.textContent = 'Lock HUD';
+                showToast('2090 HUD Edit Mode Active');
+            } else {
+                banner.classList.add('hidden');
+                if (label) label.textContent = 'Live Edit HUD';
+                saveTextToStorage();
+                showToast('Telemetry Changes Persisted!');
+            }
+        }
+
+        function saveTextToStorage() {
+            const data = {};
+            document.querySelectorAll('[data-editable="true"]').forEach(el => {
+                if (el.id) data[el.id] = el.innerText;
+            });
+            try {
+                localStorage.setItem('veadant_2090_text', JSON.stringify(data));
+            } catch (e) {}
+        }
+
+        function loadFromStorage() {
+            try {
+                const savedPhoto = localStorage.getItem('veadant_2090_photo');
+                if (savedPhoto) {
+                    document.getElementById('profilePhotoImg').src = savedPhoto;
+                }
+                const savedText = localStorage.getItem('veadant_2090_text');
+                if (savedText) {
+                    const parsed = JSON.parse(savedText);
+                    Object.keys(parsed).forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el) el.innerText = parsed[id];
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function resetSavedData() {
+            try {
+                localStorage.removeItem('veadant_2090_photo');
+                localStorage.removeItem('veadant_2090_text');
+            } catch (e) {}
+            window.location.reload();
+        }
+
+        /* ----------------------------------------------------
+           8. CONTACT FORM, CLIPBOARD & TOASTS
+        ---------------------------------------------------- */
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value;
+            const box = document.getElementById('transmissionSuccess');
+            const log = document.getElementById('transmissionLogText');
+            log.textContent = `QKD-BB84 VERIFIED // PACKET FROM ${name.toUpperCase()} LOGGED BY VEADANT SINGH.`;
+            box.classList.remove('hidden');
+            e.target.reset();
+            showToast('Post-Quantum Encrypted Packet Transmitted!');
+        }
+
+        function copyEmail() {
+            const emailText = document.getElementById('contactEmailText').innerText;
+            const temp = document.createElement('textarea');
+            temp.value = emailText;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            const btn = document.getElementById('copyEmailBtnText');
+            btn.textContent = 'Copied!';
+            showToast(`Copied ${emailText}`);
+            setTimeout(() => { btn.textContent = 'Copy'; }, 2200);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('customToast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3200);
+        }
+
+        /* ----------------------------------------------------
+           9. SPATIAL SPOTLIGHT & 2090 NEURAL MANIFOLD CANVAS
+        ---------------------------------------------------- */
+        document.addEventListener('mousemove', (e) => {
+            document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
+            document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+        });
+
+        function bindCardSpotlights() {
+            document.querySelectorAll('.spatial-card').forEach(card => {
+                card.onmousemove = (e) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--card-mouse-x', `${e.clientX - rect.left}px`);
+                    card.style.setProperty('--card-mouse-y', `${e.clientY - rect.top}px`);
+                };
+            });
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const timeStr = '2090.12.05 // ' + now.toISOString().slice(11, 19) + ' UTC';
+            const el = document.getElementById('liveClock');
+            if (el) el.textContent = timeStr;
+        }
+        setInterval(updateClock, 1000);
+
+        function initManifoldCanvas() {
+            const canvas = document.getElementById('manifoldCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, nodes;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                const count = Math.min(Math.floor((width * height) / 20000), 70);
+                nodes = Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    r: Math.random() * 1.8 + 0.7,
+                    hue: Math.random() > 0.5 ? '#00F0FF' : '#8A2BE2'
+                }));
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < nodes.length; i++) {
+                    const n = nodes[i];
+                    n.x += n.vx;
+                    n.y += n.vy;
+                    if (n.x < 0 || n.x > width) n.vx *= -1;
+                    if (n.y < 0 || n.y > height) n.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                    ctx.fillStyle = n.hue;
+                    ctx.fill();
+
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const n2 = nodes[j];
+                        const dx = n.x - n2.x;
+                        const dy = n.y - n2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 140) {
+                            ctx.beginPath();
+                            ctx.moveTo(n.x, n.y);
+                            ctx.lineTo(n2.x, n2.y);
+                            ctx.strokeStyle = `rgba(0, 240, 255, ${0.15 * (1 - dist / 140)})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            animate();
+        }
+
+        window.onload = function() {
+            loadFromStorage();
+            renderResearch();
+            renderProjects();
+            bindCardSpotlights();
+            updateClock();
+            initManifoldCanvas();
+            setTimeout(() => {
+                initResearchCanvases();
+                initProjectSimulations();
+            }, 120);
+        };
+    </script>
+</body>
+</html>
